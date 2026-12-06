@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#faf4ea">
+<title>КАПЛИ · адвент-календарь на январь</title>
+<style>
+:root{
+  --bg:#faf4ea;--panel:#fff;--cell:#fff;--cell-open:#fff8f1;
+  --ink:#2e2b27;--muted:#8d8378;--line:#ebe0ce;
+  --accent:#d4744f;--accent-soft:#f0a882;
+  --accent2:#e0a94a;--accent3:#6a9bc7;--snow:#a8c4de;
+  --glow:0 0 0 1px rgba(212,116,79,.22), 0 6px 24px rgba(212,116,79,.10);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{
+  margin:0;padding:0;background:var(--bg);
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  line-height:1.55;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  background:
+    radial-gradient(900px 500px at 50% -10%, rgba(168,196,222,.30), transparent 55%),
+    radial-gradient(800px 500px at 90% 110%, rgba(224,169,74,.14), transparent 60%),
+    radial-gradient(700px 500px at 5% 100%, rgba(212,116,79,.09), transparent 60%),
+    var(--bg);
+}
+.wrap{max-width:44rem;margin:0 auto;padding:1.4rem 1rem calc(5rem + var(--safe-b))}
+
+.test-bar{
+  position:-webkit-sticky;position:sticky;top:0;z-index:40;
+  background:#2e2b27;color:#faf4ea;padding:.5rem 1rem;font-size:.68rem;
+  display:-webkit-flex;display:flex;
+  -webkit-justify-content:space-between;justify-content:space-between;
+  -webkit-align-items:center;align-items:center;
+  gap:.7rem;letter-spacing:.06em
+}
+.test-bar span{opacity:.92}
+.test-bar button{
+  background:none;border:1px solid rgba(250,244,234,.4);color:#faf4ea;
+  font:inherit;font-size:.66rem;padding:.25rem .6rem;border-radius:6px;
+  cursor:pointer;letter-spacing:.06em;flex:none;
+  -webkit-appearance:none;appearance:none;touch-action:manipulation
+}
+
+.hdr{text-align:center;margin:1.2rem 0 1.6rem}
+.hdr .kicker{font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--accent);opacity:.95}
+.hdr h1{font-size:1.8rem;margin:.5rem 0 .25rem;letter-spacing:.24em;font-weight:600;color:var(--ink)}
+.hdr .sub{font-size:.78rem;color:var(--muted);letter-spacing:.1em}
+.how{
+  display:inline-block;margin-top:.7rem;background:none;border:0;color:var(--muted);
+  font:inherit;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;
+  text-decoration:none;border-bottom:1px dotted #cfc3b1;padding:0 0 .14rem;
+  -webkit-appearance:none;appearance:none;touch-action:manipulation
+}
+.how:active{opacity:.6}
+
+.grid{
+  display:-webkit-grid;display:grid;
+  -webkit-grid-template-columns:repeat(4,1fr);grid-template-columns:repeat(4,1fr);
+  -webkit-grid-gap:.55rem;grid-gap:.55rem;gap:.55rem;
+  -webkit-align-items:start;align-items:start;
+  margin:0 0 1.4rem
+}
+@media(min-width:520px){
+  .grid{
+    -webkit-grid-template-columns:repeat(7,1fr);grid-template-columns:repeat(7,1fr);
+    -webkit-grid-gap:.6rem;grid-gap:.6rem;gap:.6rem
+  }
+}
+
+.cell{
+  position:relative;
+  display:-webkit-box;display:block;
+  width:100%;
+  height:0;
+  padding-bottom:100%;
+  padding-bottom:calc(100% - 2px);
+  background:var(--cell);
+  border:1px solid var(--line);
+  border-radius:12px;
+  cursor:pointer;overflow:hidden;
+  color:inherit;text-decoration:none;
+  box-shadow:0 1px 2px rgba(60,40,20,.035), 0 3px 10px rgba(212,116,79,.05);
+  -webkit-transition:-webkit-transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  -webkit-user-select:none;user-select:none;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent
+}
+.cell:active{-webkit-transform:scale(.96);transform:scale(.96)}
+.cell .num{
+  position:absolute;top:.32rem;left:.44rem;font-size:.62rem;
+  color:var(--muted);letter-spacing:.06em;-webkit-transition:color .25s;transition:color .25s;z-index:2
+}
+.cell.open .num{color:var(--accent);opacity:.85}
+.cell .flake{
+  position:absolute;top:0;right:0;bottom:0;left:0;
+  display:-webkit-flex;display:flex;
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+  font-size:1.25rem;color:var(--snow);opacity:.85;z-index:1;
+  -webkit-transition:opacity .45s ease, -webkit-transform .45s ease, filter .45s ease;
+  transition:opacity .45s ease, transform .45s ease, filter .45s ease
+}
+.cell.open .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+.cell .drop{
+  position:absolute;top:0;right:0;bottom:0;left:0;
+  display:-webkit-flex;display:flex;
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+  opacity:0;-webkit-transform:scale(.4);transform:scale(.4);z-index:1;
+  -webkit-transition:opacity .45s ease .1s, -webkit-transform .45s cubic-bezier(.2,.8,.3,1.2) .1s;
+  transition:opacity .45s ease .1s, transform .45s cubic-bezier(.2,.8,.3,1.2) .1s
+}
+.cell.open .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+/* Настоящая капля: квадрат с тремя круглыми углами и одним острым.
+   Поворот 45deg направляет острый кончик вправо. */
+.cell .drop::before{
+  content:"";width:14px;height:14px;
+  border-radius:0 50% 50% 50%;
+  background:linear-gradient(180deg, var(--accent3), var(--accent-soft));
+  -webkit-transform:rotate(45deg);transform:rotate(45deg);
+  box-shadow:0 2px 8px rgba(106,155,199,.35)
+}
+.cell .status{
+  position:absolute;bottom:.3rem;left:0;right:0;text-align:center;
+  font-size:.55rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);opacity:0;-webkit-transition:opacity .25s;transition:opacity .25s;z-index:2
+}
+.cell.open .status{opacity:1}
+.cell.open{border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+.cell.locked{opacity:.5;cursor:not-allowed}
+.cell.locked:active{-webkit-transform:none;transform:none}
+.cell.final{border-color:rgba(224,169,74,.55);box-shadow:0 0 0 1px rgba(224,169,74,.28),0 4px 20px rgba(224,169,74,.18)}
+.cell.final .num{color:var(--accent2)}
+.cell.final .flake{color:var(--accent2);opacity:.9}
+.cell.final .drop::before{
+  background:linear-gradient(180deg, var(--accent2), var(--accent-soft));
+  box-shadow:0 2px 10px rgba(224,169,74,.45)
+}
+.cell:focus{-webkit-outline:2px solid var(--accent-soft);outline:2px solid var(--accent-soft);outline-offset:2px}
+.write-here{margin:1.1rem 0 .2rem;padding:.9rem 1rem;border:1px dashed rgba(212,116,79,.38);border-radius:12px;background:rgba(212,116,79,.06)}
+.cell.is-today .num{color:var(--accent);opacity:1}
+.cell.is-today::after{
+  content:"сегодня";position:absolute;top:.3rem;right:.3rem;z-index:3;
+  font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);background:rgba(212,116,79,.14);
+  border-radius:6px;padding:.1rem .26rem;pointer-events:none
+}
+.write-here .wh-label{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
+.write-here .wh-text{display:block;font-size:.88rem;line-height:1.7;color:var(--ink)}
+html:not(.js) .wh-js{display:none}
+html.js .wh-nojs{display:none}
+.hdr .how{margin:.7rem .5rem 0}
+.note-field{display:none;margin-top:.9rem}
+html.js .note-field{display:block}
+.note-field textarea{width:100%;margin-top:.6rem;padding:.85rem .95rem;background:#fffdf9;color:var(--ink);border:1px solid var(--line);border-radius:10px;font:inherit;font-size:1rem;resize:vertical;min-height:7rem;line-height:1.7;-webkit-appearance:none;appearance:none}
+.note-field textarea:focus{outline:none;border-color:var(--accent-soft);box-shadow:0 0 0 3px rgba(212,116,79,.14)}
+.note-state{display:block;margin-top:.35rem;font-size:.7rem;line-height:1.5;color:var(--muted);min-height:1rem}
+.note-state.ok{color:#4c6b46}
+.note-state.warn{color:#8e3b30}
+.notes-ov .card{max-height:calc(100vh - 3rem);max-height:calc(100dvh - 3rem)}
+.notes-status{margin-bottom:.9rem;padding:.6rem .75rem;border-radius:10px;font-size:.8rem;line-height:1.6;background:rgba(212,116,79,.08);color:var(--muted)}
+.notes-status.ok{background:rgba(120,160,110,.12);color:#4c6b46}
+.notes-status.warn{background:rgba(192,57,43,.1);color:#8e3b30}
+.save-warn{display:none;padding:.7rem 1rem;background:#f6e3d6;border-bottom:1px solid var(--line);color:#8e3b30;text-align:center;font-size:.72rem;line-height:1.6}
+.notes-tools-clear{margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.btn-ghost{background:transparent;color:var(--muted);border-color:var(--line)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--accent-soft)}
+html:not(.js) #notesBtn{display:none}
+html:not(.js) .notes-ov{display:none}
+
+.daywrap{position:relative;display:block;min-width:0}
+.kswitch{position:absolute;width:1px;height:1px;margin:0;padding:0;border:0;opacity:0;pointer-events:none}
+.kswitch:is(.open,.close):checked ~ .cell{border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+.kswitch:is(.open,.close):checked ~ .cell .num{color:var(--accent);opacity:.85}
+.kswitch:is(.open,.close):checked ~ .cell .status{opacity:1}
+.kswitch:is(.open,.close):checked ~ .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+.kswitch:is(.open,.close):checked ~ .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #meltall:checked ~ .daywrap .cell{border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #meltall:checked ~ .daywrap .cell .num{color:var(--accent);opacity:.85}
+html:not(.js) #meltall:checked ~ .daywrap .cell .status{opacity:1}
+html:not(.js) #meltall:checked ~ .daywrap .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #meltall:checked ~ .daywrap .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+.kswitch.open:checked ~ .ov{display:-webkit-flex;display:flex}
+.kswitch.close:checked ~ .ov{display:none}
+/* --- без JavaScript календарь не умеет проверить сегодняшнюю дату ---
+   и открывает все капли: проверить срок без скриптов нечем, и запирать капли
+   «на всякий случай» значило бы просто сломать календарь.
+   С JavaScript действует точный гейт по датам (см. isUnlocked в скрипте). */
+html:not(.js) .test-bar{display:none}
+html:not(.js) #resetProgress{display:none}
+html:not(.js) #downloadBtn{display:none}
+#resetProgress{margin-left:.9rem}
+/* --- без JavaScript календарь не знает сегодняшнего дня ---
+   капля кликабельна всегда (тап открывает карточку), но содержимое видно только
+   у тех, чей день наступил: отмеченное в строке над календарём число. До отметки
+   в карточке — подсказка. С JavaScript действует точный гейт по датам
+   (см. isUnlocked в скрипте). */
+html:not(.js) .meltbtn{display:none}
+html:not(.js) .kswitch.open:checked ~ .ov{-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+html:not(.js) .kswitch.open:checked ~ .ov.day .card>h2,
+html:not(.js) .kswitch.open:checked ~ .ov.day .card>.taste,
+html:not(.js) .kswitch.open:checked ~ .ov.day .card>.body,
+html:not(.js) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) .kswitch.open:checked ~ .ov.day .card::after{content:"отметь сегодняшнее число — тогда капли придут по дням";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t1:checked ~ .daywrap:nth-of-type(-n+1) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t1:checked ~ .daywrap:nth-of-type(-n+1) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t1:checked ~ .daywrap:nth-of-type(-n+1) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t1:checked ~ .daywrap:nth-of-type(-n+1) .cell .status{opacity:1}
+html:not(.js) #t1:checked ~ .daywrap:nth-of-type(-n+1) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t1:checked ~ .daywrap:nth-of-type(-n+1) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t1:checked ~ .daywrap:nth-of-type(-n+1) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t1:checked ~ .daywrap:nth-of-type(-n+1) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t1:checked ~ .daywrap:nth-of-type(-n+1) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t1:checked ~ .daywrap:nth-of-type(n+2) .cell{opacity:.55}
+html:not(.js) #t1:checked ~ .daywrap:nth-of-type(n+2) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t1:checked ~ .daywrap:nth-of-type(n+2) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t1:checked ~ .daywrap:nth-of-type(n+2) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t1:checked ~ .daywrap:nth-of-type(n+2) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t1:checked ~ .daywrap:nth-of-type(n+2) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t1:checked ~ .daywrap:nth-of-type(n+2) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t1:checked ~ .daywrap:nth-of-type(n+2) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t1:checked ~ .daywrap:nth-of-type(n+2) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t1:checked ~ .daypick .dp[for="t1"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t2:checked ~ .daywrap:nth-of-type(-n+2) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t2:checked ~ .daywrap:nth-of-type(-n+2) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t2:checked ~ .daywrap:nth-of-type(-n+2) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t2:checked ~ .daywrap:nth-of-type(-n+2) .cell .status{opacity:1}
+html:not(.js) #t2:checked ~ .daywrap:nth-of-type(-n+2) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t2:checked ~ .daywrap:nth-of-type(-n+2) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t2:checked ~ .daywrap:nth-of-type(-n+2) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t2:checked ~ .daywrap:nth-of-type(-n+2) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t2:checked ~ .daywrap:nth-of-type(-n+2) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t2:checked ~ .daywrap:nth-of-type(n+3) .cell{opacity:.55}
+html:not(.js) #t2:checked ~ .daywrap:nth-of-type(n+3) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t2:checked ~ .daywrap:nth-of-type(n+3) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t2:checked ~ .daywrap:nth-of-type(n+3) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t2:checked ~ .daywrap:nth-of-type(n+3) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t2:checked ~ .daywrap:nth-of-type(n+3) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t2:checked ~ .daywrap:nth-of-type(n+3) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t2:checked ~ .daywrap:nth-of-type(n+3) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t2:checked ~ .daywrap:nth-of-type(n+3) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t2:checked ~ .daypick .dp[for="t2"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t3:checked ~ .daywrap:nth-of-type(-n+3) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t3:checked ~ .daywrap:nth-of-type(-n+3) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t3:checked ~ .daywrap:nth-of-type(-n+3) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t3:checked ~ .daywrap:nth-of-type(-n+3) .cell .status{opacity:1}
+html:not(.js) #t3:checked ~ .daywrap:nth-of-type(-n+3) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t3:checked ~ .daywrap:nth-of-type(-n+3) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t3:checked ~ .daywrap:nth-of-type(-n+3) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t3:checked ~ .daywrap:nth-of-type(-n+3) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t3:checked ~ .daywrap:nth-of-type(-n+3) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t3:checked ~ .daywrap:nth-of-type(n+4) .cell{opacity:.55}
+html:not(.js) #t3:checked ~ .daywrap:nth-of-type(n+4) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t3:checked ~ .daywrap:nth-of-type(n+4) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t3:checked ~ .daywrap:nth-of-type(n+4) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t3:checked ~ .daywrap:nth-of-type(n+4) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t3:checked ~ .daywrap:nth-of-type(n+4) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t3:checked ~ .daywrap:nth-of-type(n+4) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t3:checked ~ .daywrap:nth-of-type(n+4) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t3:checked ~ .daywrap:nth-of-type(n+4) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t3:checked ~ .daypick .dp[for="t3"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t4:checked ~ .daywrap:nth-of-type(-n+4) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t4:checked ~ .daywrap:nth-of-type(-n+4) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t4:checked ~ .daywrap:nth-of-type(-n+4) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t4:checked ~ .daywrap:nth-of-type(-n+4) .cell .status{opacity:1}
+html:not(.js) #t4:checked ~ .daywrap:nth-of-type(-n+4) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t4:checked ~ .daywrap:nth-of-type(-n+4) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t4:checked ~ .daywrap:nth-of-type(-n+4) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t4:checked ~ .daywrap:nth-of-type(-n+4) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t4:checked ~ .daywrap:nth-of-type(-n+4) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t4:checked ~ .daywrap:nth-of-type(n+5) .cell{opacity:.55}
+html:not(.js) #t4:checked ~ .daywrap:nth-of-type(n+5) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t4:checked ~ .daywrap:nth-of-type(n+5) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t4:checked ~ .daywrap:nth-of-type(n+5) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t4:checked ~ .daywrap:nth-of-type(n+5) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t4:checked ~ .daywrap:nth-of-type(n+5) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t4:checked ~ .daywrap:nth-of-type(n+5) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t4:checked ~ .daywrap:nth-of-type(n+5) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t4:checked ~ .daywrap:nth-of-type(n+5) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t4:checked ~ .daypick .dp[for="t4"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t5:checked ~ .daywrap:nth-of-type(-n+5) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t5:checked ~ .daywrap:nth-of-type(-n+5) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t5:checked ~ .daywrap:nth-of-type(-n+5) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t5:checked ~ .daywrap:nth-of-type(-n+5) .cell .status{opacity:1}
+html:not(.js) #t5:checked ~ .daywrap:nth-of-type(-n+5) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t5:checked ~ .daywrap:nth-of-type(-n+5) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t5:checked ~ .daywrap:nth-of-type(-n+5) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t5:checked ~ .daywrap:nth-of-type(-n+5) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t5:checked ~ .daywrap:nth-of-type(-n+5) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t5:checked ~ .daywrap:nth-of-type(n+6) .cell{opacity:.55}
+html:not(.js) #t5:checked ~ .daywrap:nth-of-type(n+6) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t5:checked ~ .daywrap:nth-of-type(n+6) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t5:checked ~ .daywrap:nth-of-type(n+6) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t5:checked ~ .daywrap:nth-of-type(n+6) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t5:checked ~ .daywrap:nth-of-type(n+6) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t5:checked ~ .daywrap:nth-of-type(n+6) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t5:checked ~ .daywrap:nth-of-type(n+6) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t5:checked ~ .daywrap:nth-of-type(n+6) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t5:checked ~ .daypick .dp[for="t5"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t6:checked ~ .daywrap:nth-of-type(-n+6) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t6:checked ~ .daywrap:nth-of-type(-n+6) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t6:checked ~ .daywrap:nth-of-type(-n+6) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t6:checked ~ .daywrap:nth-of-type(-n+6) .cell .status{opacity:1}
+html:not(.js) #t6:checked ~ .daywrap:nth-of-type(-n+6) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t6:checked ~ .daywrap:nth-of-type(-n+6) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t6:checked ~ .daywrap:nth-of-type(-n+6) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t6:checked ~ .daywrap:nth-of-type(-n+6) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t6:checked ~ .daywrap:nth-of-type(-n+6) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t6:checked ~ .daywrap:nth-of-type(n+7) .cell{opacity:.55}
+html:not(.js) #t6:checked ~ .daywrap:nth-of-type(n+7) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t6:checked ~ .daywrap:nth-of-type(n+7) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t6:checked ~ .daywrap:nth-of-type(n+7) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t6:checked ~ .daywrap:nth-of-type(n+7) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t6:checked ~ .daywrap:nth-of-type(n+7) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t6:checked ~ .daywrap:nth-of-type(n+7) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t6:checked ~ .daywrap:nth-of-type(n+7) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t6:checked ~ .daywrap:nth-of-type(n+7) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t6:checked ~ .daypick .dp[for="t6"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t7:checked ~ .daywrap:nth-of-type(-n+7) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t7:checked ~ .daywrap:nth-of-type(-n+7) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t7:checked ~ .daywrap:nth-of-type(-n+7) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t7:checked ~ .daywrap:nth-of-type(-n+7) .cell .status{opacity:1}
+html:not(.js) #t7:checked ~ .daywrap:nth-of-type(-n+7) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t7:checked ~ .daywrap:nth-of-type(-n+7) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t7:checked ~ .daywrap:nth-of-type(-n+7) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t7:checked ~ .daywrap:nth-of-type(-n+7) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t7:checked ~ .daywrap:nth-of-type(-n+7) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t7:checked ~ .daywrap:nth-of-type(n+8) .cell{opacity:.55}
+html:not(.js) #t7:checked ~ .daywrap:nth-of-type(n+8) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t7:checked ~ .daywrap:nth-of-type(n+8) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t7:checked ~ .daywrap:nth-of-type(n+8) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t7:checked ~ .daywrap:nth-of-type(n+8) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t7:checked ~ .daywrap:nth-of-type(n+8) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t7:checked ~ .daywrap:nth-of-type(n+8) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t7:checked ~ .daywrap:nth-of-type(n+8) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t7:checked ~ .daywrap:nth-of-type(n+8) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t7:checked ~ .daypick .dp[for="t7"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t8:checked ~ .daywrap:nth-of-type(-n+8) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t8:checked ~ .daywrap:nth-of-type(-n+8) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t8:checked ~ .daywrap:nth-of-type(-n+8) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t8:checked ~ .daywrap:nth-of-type(-n+8) .cell .status{opacity:1}
+html:not(.js) #t8:checked ~ .daywrap:nth-of-type(-n+8) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t8:checked ~ .daywrap:nth-of-type(-n+8) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t8:checked ~ .daywrap:nth-of-type(-n+8) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t8:checked ~ .daywrap:nth-of-type(-n+8) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t8:checked ~ .daywrap:nth-of-type(-n+8) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t8:checked ~ .daywrap:nth-of-type(n+9) .cell{opacity:.55}
+html:not(.js) #t8:checked ~ .daywrap:nth-of-type(n+9) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t8:checked ~ .daywrap:nth-of-type(n+9) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t8:checked ~ .daywrap:nth-of-type(n+9) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t8:checked ~ .daywrap:nth-of-type(n+9) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t8:checked ~ .daywrap:nth-of-type(n+9) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t8:checked ~ .daywrap:nth-of-type(n+9) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t8:checked ~ .daywrap:nth-of-type(n+9) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t8:checked ~ .daywrap:nth-of-type(n+9) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t8:checked ~ .daypick .dp[for="t8"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t9:checked ~ .daywrap:nth-of-type(-n+9) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t9:checked ~ .daywrap:nth-of-type(-n+9) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t9:checked ~ .daywrap:nth-of-type(-n+9) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t9:checked ~ .daywrap:nth-of-type(-n+9) .cell .status{opacity:1}
+html:not(.js) #t9:checked ~ .daywrap:nth-of-type(-n+9) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t9:checked ~ .daywrap:nth-of-type(-n+9) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t9:checked ~ .daywrap:nth-of-type(-n+9) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t9:checked ~ .daywrap:nth-of-type(-n+9) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t9:checked ~ .daywrap:nth-of-type(-n+9) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t9:checked ~ .daywrap:nth-of-type(n+10) .cell{opacity:.55}
+html:not(.js) #t9:checked ~ .daywrap:nth-of-type(n+10) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t9:checked ~ .daywrap:nth-of-type(n+10) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t9:checked ~ .daywrap:nth-of-type(n+10) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t9:checked ~ .daywrap:nth-of-type(n+10) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t9:checked ~ .daywrap:nth-of-type(n+10) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t9:checked ~ .daywrap:nth-of-type(n+10) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t9:checked ~ .daywrap:nth-of-type(n+10) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t9:checked ~ .daywrap:nth-of-type(n+10) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t9:checked ~ .daypick .dp[for="t9"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t10:checked ~ .daywrap:nth-of-type(-n+10) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t10:checked ~ .daywrap:nth-of-type(-n+10) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t10:checked ~ .daywrap:nth-of-type(-n+10) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t10:checked ~ .daywrap:nth-of-type(-n+10) .cell .status{opacity:1}
+html:not(.js) #t10:checked ~ .daywrap:nth-of-type(-n+10) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t10:checked ~ .daywrap:nth-of-type(-n+10) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t10:checked ~ .daywrap:nth-of-type(-n+10) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t10:checked ~ .daywrap:nth-of-type(-n+10) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t10:checked ~ .daywrap:nth-of-type(-n+10) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t10:checked ~ .daywrap:nth-of-type(n+11) .cell{opacity:.55}
+html:not(.js) #t10:checked ~ .daywrap:nth-of-type(n+11) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t10:checked ~ .daywrap:nth-of-type(n+11) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t10:checked ~ .daywrap:nth-of-type(n+11) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t10:checked ~ .daywrap:nth-of-type(n+11) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t10:checked ~ .daywrap:nth-of-type(n+11) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t10:checked ~ .daywrap:nth-of-type(n+11) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t10:checked ~ .daywrap:nth-of-type(n+11) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t10:checked ~ .daywrap:nth-of-type(n+11) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t10:checked ~ .daypick .dp[for="t10"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t11:checked ~ .daywrap:nth-of-type(-n+11) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t11:checked ~ .daywrap:nth-of-type(-n+11) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t11:checked ~ .daywrap:nth-of-type(-n+11) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t11:checked ~ .daywrap:nth-of-type(-n+11) .cell .status{opacity:1}
+html:not(.js) #t11:checked ~ .daywrap:nth-of-type(-n+11) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t11:checked ~ .daywrap:nth-of-type(-n+11) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t11:checked ~ .daywrap:nth-of-type(-n+11) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t11:checked ~ .daywrap:nth-of-type(-n+11) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t11:checked ~ .daywrap:nth-of-type(-n+11) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t11:checked ~ .daywrap:nth-of-type(n+12) .cell{opacity:.55}
+html:not(.js) #t11:checked ~ .daywrap:nth-of-type(n+12) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t11:checked ~ .daywrap:nth-of-type(n+12) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t11:checked ~ .daywrap:nth-of-type(n+12) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t11:checked ~ .daywrap:nth-of-type(n+12) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t11:checked ~ .daywrap:nth-of-type(n+12) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t11:checked ~ .daywrap:nth-of-type(n+12) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t11:checked ~ .daywrap:nth-of-type(n+12) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t11:checked ~ .daywrap:nth-of-type(n+12) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t11:checked ~ .daypick .dp[for="t11"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t12:checked ~ .daywrap:nth-of-type(-n+12) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t12:checked ~ .daywrap:nth-of-type(-n+12) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t12:checked ~ .daywrap:nth-of-type(-n+12) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t12:checked ~ .daywrap:nth-of-type(-n+12) .cell .status{opacity:1}
+html:not(.js) #t12:checked ~ .daywrap:nth-of-type(-n+12) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t12:checked ~ .daywrap:nth-of-type(-n+12) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t12:checked ~ .daywrap:nth-of-type(-n+12) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t12:checked ~ .daywrap:nth-of-type(-n+12) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t12:checked ~ .daywrap:nth-of-type(-n+12) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t12:checked ~ .daywrap:nth-of-type(n+13) .cell{opacity:.55}
+html:not(.js) #t12:checked ~ .daywrap:nth-of-type(n+13) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t12:checked ~ .daywrap:nth-of-type(n+13) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t12:checked ~ .daywrap:nth-of-type(n+13) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t12:checked ~ .daywrap:nth-of-type(n+13) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t12:checked ~ .daywrap:nth-of-type(n+13) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t12:checked ~ .daywrap:nth-of-type(n+13) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t12:checked ~ .daywrap:nth-of-type(n+13) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t12:checked ~ .daywrap:nth-of-type(n+13) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t12:checked ~ .daypick .dp[for="t12"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t13:checked ~ .daywrap:nth-of-type(-n+13) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t13:checked ~ .daywrap:nth-of-type(-n+13) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t13:checked ~ .daywrap:nth-of-type(-n+13) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t13:checked ~ .daywrap:nth-of-type(-n+13) .cell .status{opacity:1}
+html:not(.js) #t13:checked ~ .daywrap:nth-of-type(-n+13) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t13:checked ~ .daywrap:nth-of-type(-n+13) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t13:checked ~ .daywrap:nth-of-type(-n+13) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t13:checked ~ .daywrap:nth-of-type(-n+13) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t13:checked ~ .daywrap:nth-of-type(-n+13) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t13:checked ~ .daywrap:nth-of-type(n+14) .cell{opacity:.55}
+html:not(.js) #t13:checked ~ .daywrap:nth-of-type(n+14) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t13:checked ~ .daywrap:nth-of-type(n+14) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t13:checked ~ .daywrap:nth-of-type(n+14) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t13:checked ~ .daywrap:nth-of-type(n+14) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t13:checked ~ .daywrap:nth-of-type(n+14) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t13:checked ~ .daywrap:nth-of-type(n+14) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t13:checked ~ .daywrap:nth-of-type(n+14) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t13:checked ~ .daywrap:nth-of-type(n+14) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t13:checked ~ .daypick .dp[for="t13"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t14:checked ~ .daywrap:nth-of-type(-n+14) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t14:checked ~ .daywrap:nth-of-type(-n+14) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t14:checked ~ .daywrap:nth-of-type(-n+14) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t14:checked ~ .daywrap:nth-of-type(-n+14) .cell .status{opacity:1}
+html:not(.js) #t14:checked ~ .daywrap:nth-of-type(-n+14) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t14:checked ~ .daywrap:nth-of-type(-n+14) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t14:checked ~ .daywrap:nth-of-type(-n+14) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t14:checked ~ .daywrap:nth-of-type(-n+14) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t14:checked ~ .daywrap:nth-of-type(-n+14) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t14:checked ~ .daywrap:nth-of-type(n+15) .cell{opacity:.55}
+html:not(.js) #t14:checked ~ .daywrap:nth-of-type(n+15) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t14:checked ~ .daywrap:nth-of-type(n+15) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t14:checked ~ .daywrap:nth-of-type(n+15) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t14:checked ~ .daywrap:nth-of-type(n+15) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t14:checked ~ .daywrap:nth-of-type(n+15) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t14:checked ~ .daywrap:nth-of-type(n+15) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t14:checked ~ .daywrap:nth-of-type(n+15) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t14:checked ~ .daywrap:nth-of-type(n+15) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t14:checked ~ .daypick .dp[for="t14"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t15:checked ~ .daywrap:nth-of-type(-n+15) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t15:checked ~ .daywrap:nth-of-type(-n+15) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t15:checked ~ .daywrap:nth-of-type(-n+15) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t15:checked ~ .daywrap:nth-of-type(-n+15) .cell .status{opacity:1}
+html:not(.js) #t15:checked ~ .daywrap:nth-of-type(-n+15) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t15:checked ~ .daywrap:nth-of-type(-n+15) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t15:checked ~ .daywrap:nth-of-type(-n+15) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t15:checked ~ .daywrap:nth-of-type(-n+15) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t15:checked ~ .daywrap:nth-of-type(-n+15) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t15:checked ~ .daywrap:nth-of-type(n+16) .cell{opacity:.55}
+html:not(.js) #t15:checked ~ .daywrap:nth-of-type(n+16) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t15:checked ~ .daywrap:nth-of-type(n+16) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t15:checked ~ .daywrap:nth-of-type(n+16) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t15:checked ~ .daywrap:nth-of-type(n+16) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t15:checked ~ .daywrap:nth-of-type(n+16) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t15:checked ~ .daywrap:nth-of-type(n+16) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t15:checked ~ .daywrap:nth-of-type(n+16) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t15:checked ~ .daywrap:nth-of-type(n+16) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t15:checked ~ .daypick .dp[for="t15"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t16:checked ~ .daywrap:nth-of-type(-n+16) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t16:checked ~ .daywrap:nth-of-type(-n+16) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t16:checked ~ .daywrap:nth-of-type(-n+16) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t16:checked ~ .daywrap:nth-of-type(-n+16) .cell .status{opacity:1}
+html:not(.js) #t16:checked ~ .daywrap:nth-of-type(-n+16) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t16:checked ~ .daywrap:nth-of-type(-n+16) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t16:checked ~ .daywrap:nth-of-type(-n+16) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t16:checked ~ .daywrap:nth-of-type(-n+16) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t16:checked ~ .daywrap:nth-of-type(-n+16) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t16:checked ~ .daywrap:nth-of-type(n+17) .cell{opacity:.55}
+html:not(.js) #t16:checked ~ .daywrap:nth-of-type(n+17) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t16:checked ~ .daywrap:nth-of-type(n+17) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t16:checked ~ .daywrap:nth-of-type(n+17) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t16:checked ~ .daywrap:nth-of-type(n+17) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t16:checked ~ .daywrap:nth-of-type(n+17) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t16:checked ~ .daywrap:nth-of-type(n+17) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t16:checked ~ .daywrap:nth-of-type(n+17) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t16:checked ~ .daywrap:nth-of-type(n+17) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t16:checked ~ .daypick .dp[for="t16"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t17:checked ~ .daywrap:nth-of-type(-n+17) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t17:checked ~ .daywrap:nth-of-type(-n+17) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t17:checked ~ .daywrap:nth-of-type(-n+17) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t17:checked ~ .daywrap:nth-of-type(-n+17) .cell .status{opacity:1}
+html:not(.js) #t17:checked ~ .daywrap:nth-of-type(-n+17) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t17:checked ~ .daywrap:nth-of-type(-n+17) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t17:checked ~ .daywrap:nth-of-type(-n+17) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t17:checked ~ .daywrap:nth-of-type(-n+17) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t17:checked ~ .daywrap:nth-of-type(-n+17) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t17:checked ~ .daywrap:nth-of-type(n+18) .cell{opacity:.55}
+html:not(.js) #t17:checked ~ .daywrap:nth-of-type(n+18) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t17:checked ~ .daywrap:nth-of-type(n+18) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t17:checked ~ .daywrap:nth-of-type(n+18) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t17:checked ~ .daywrap:nth-of-type(n+18) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t17:checked ~ .daywrap:nth-of-type(n+18) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t17:checked ~ .daywrap:nth-of-type(n+18) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t17:checked ~ .daywrap:nth-of-type(n+18) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t17:checked ~ .daywrap:nth-of-type(n+18) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t17:checked ~ .daypick .dp[for="t17"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t18:checked ~ .daywrap:nth-of-type(-n+18) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t18:checked ~ .daywrap:nth-of-type(-n+18) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t18:checked ~ .daywrap:nth-of-type(-n+18) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t18:checked ~ .daywrap:nth-of-type(-n+18) .cell .status{opacity:1}
+html:not(.js) #t18:checked ~ .daywrap:nth-of-type(-n+18) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t18:checked ~ .daywrap:nth-of-type(-n+18) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t18:checked ~ .daywrap:nth-of-type(-n+18) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t18:checked ~ .daywrap:nth-of-type(-n+18) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t18:checked ~ .daywrap:nth-of-type(-n+18) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t18:checked ~ .daywrap:nth-of-type(n+19) .cell{opacity:.55}
+html:not(.js) #t18:checked ~ .daywrap:nth-of-type(n+19) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t18:checked ~ .daywrap:nth-of-type(n+19) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t18:checked ~ .daywrap:nth-of-type(n+19) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t18:checked ~ .daywrap:nth-of-type(n+19) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t18:checked ~ .daywrap:nth-of-type(n+19) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t18:checked ~ .daywrap:nth-of-type(n+19) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t18:checked ~ .daywrap:nth-of-type(n+19) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t18:checked ~ .daywrap:nth-of-type(n+19) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t18:checked ~ .daypick .dp[for="t18"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t19:checked ~ .daywrap:nth-of-type(-n+19) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t19:checked ~ .daywrap:nth-of-type(-n+19) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t19:checked ~ .daywrap:nth-of-type(-n+19) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t19:checked ~ .daywrap:nth-of-type(-n+19) .cell .status{opacity:1}
+html:not(.js) #t19:checked ~ .daywrap:nth-of-type(-n+19) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t19:checked ~ .daywrap:nth-of-type(-n+19) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t19:checked ~ .daywrap:nth-of-type(-n+19) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t19:checked ~ .daywrap:nth-of-type(-n+19) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t19:checked ~ .daywrap:nth-of-type(-n+19) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t19:checked ~ .daywrap:nth-of-type(n+20) .cell{opacity:.55}
+html:not(.js) #t19:checked ~ .daywrap:nth-of-type(n+20) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t19:checked ~ .daywrap:nth-of-type(n+20) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t19:checked ~ .daywrap:nth-of-type(n+20) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t19:checked ~ .daywrap:nth-of-type(n+20) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t19:checked ~ .daywrap:nth-of-type(n+20) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t19:checked ~ .daywrap:nth-of-type(n+20) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t19:checked ~ .daywrap:nth-of-type(n+20) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t19:checked ~ .daywrap:nth-of-type(n+20) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t19:checked ~ .daypick .dp[for="t19"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t20:checked ~ .daywrap:nth-of-type(-n+20) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t20:checked ~ .daywrap:nth-of-type(-n+20) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t20:checked ~ .daywrap:nth-of-type(-n+20) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t20:checked ~ .daywrap:nth-of-type(-n+20) .cell .status{opacity:1}
+html:not(.js) #t20:checked ~ .daywrap:nth-of-type(-n+20) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t20:checked ~ .daywrap:nth-of-type(-n+20) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t20:checked ~ .daywrap:nth-of-type(-n+20) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t20:checked ~ .daywrap:nth-of-type(-n+20) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t20:checked ~ .daywrap:nth-of-type(-n+20) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t20:checked ~ .daywrap:nth-of-type(n+21) .cell{opacity:.55}
+html:not(.js) #t20:checked ~ .daywrap:nth-of-type(n+21) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t20:checked ~ .daywrap:nth-of-type(n+21) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t20:checked ~ .daywrap:nth-of-type(n+21) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t20:checked ~ .daywrap:nth-of-type(n+21) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t20:checked ~ .daywrap:nth-of-type(n+21) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t20:checked ~ .daywrap:nth-of-type(n+21) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t20:checked ~ .daywrap:nth-of-type(n+21) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t20:checked ~ .daywrap:nth-of-type(n+21) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t20:checked ~ .daypick .dp[for="t20"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t21:checked ~ .daywrap:nth-of-type(-n+21) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t21:checked ~ .daywrap:nth-of-type(-n+21) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t21:checked ~ .daywrap:nth-of-type(-n+21) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t21:checked ~ .daywrap:nth-of-type(-n+21) .cell .status{opacity:1}
+html:not(.js) #t21:checked ~ .daywrap:nth-of-type(-n+21) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t21:checked ~ .daywrap:nth-of-type(-n+21) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t21:checked ~ .daywrap:nth-of-type(-n+21) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t21:checked ~ .daywrap:nth-of-type(-n+21) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t21:checked ~ .daywrap:nth-of-type(-n+21) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t21:checked ~ .daywrap:nth-of-type(n+22) .cell{opacity:.55}
+html:not(.js) #t21:checked ~ .daywrap:nth-of-type(n+22) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t21:checked ~ .daywrap:nth-of-type(n+22) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t21:checked ~ .daywrap:nth-of-type(n+22) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t21:checked ~ .daywrap:nth-of-type(n+22) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t21:checked ~ .daywrap:nth-of-type(n+22) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t21:checked ~ .daywrap:nth-of-type(n+22) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t21:checked ~ .daywrap:nth-of-type(n+22) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t21:checked ~ .daywrap:nth-of-type(n+22) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t21:checked ~ .daypick .dp[for="t21"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t22:checked ~ .daywrap:nth-of-type(-n+22) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t22:checked ~ .daywrap:nth-of-type(-n+22) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t22:checked ~ .daywrap:nth-of-type(-n+22) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t22:checked ~ .daywrap:nth-of-type(-n+22) .cell .status{opacity:1}
+html:not(.js) #t22:checked ~ .daywrap:nth-of-type(-n+22) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t22:checked ~ .daywrap:nth-of-type(-n+22) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t22:checked ~ .daywrap:nth-of-type(-n+22) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t22:checked ~ .daywrap:nth-of-type(-n+22) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t22:checked ~ .daywrap:nth-of-type(-n+22) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t22:checked ~ .daywrap:nth-of-type(n+23) .cell{opacity:.55}
+html:not(.js) #t22:checked ~ .daywrap:nth-of-type(n+23) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t22:checked ~ .daywrap:nth-of-type(n+23) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t22:checked ~ .daywrap:nth-of-type(n+23) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t22:checked ~ .daywrap:nth-of-type(n+23) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t22:checked ~ .daywrap:nth-of-type(n+23) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t22:checked ~ .daywrap:nth-of-type(n+23) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t22:checked ~ .daywrap:nth-of-type(n+23) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t22:checked ~ .daywrap:nth-of-type(n+23) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t22:checked ~ .daypick .dp[for="t22"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t23:checked ~ .daywrap:nth-of-type(-n+23) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t23:checked ~ .daywrap:nth-of-type(-n+23) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t23:checked ~ .daywrap:nth-of-type(-n+23) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t23:checked ~ .daywrap:nth-of-type(-n+23) .cell .status{opacity:1}
+html:not(.js) #t23:checked ~ .daywrap:nth-of-type(-n+23) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t23:checked ~ .daywrap:nth-of-type(-n+23) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t23:checked ~ .daywrap:nth-of-type(-n+23) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t23:checked ~ .daywrap:nth-of-type(-n+23) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t23:checked ~ .daywrap:nth-of-type(-n+23) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t23:checked ~ .daywrap:nth-of-type(n+24) .cell{opacity:.55}
+html:not(.js) #t23:checked ~ .daywrap:nth-of-type(n+24) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t23:checked ~ .daywrap:nth-of-type(n+24) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t23:checked ~ .daywrap:nth-of-type(n+24) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t23:checked ~ .daywrap:nth-of-type(n+24) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t23:checked ~ .daywrap:nth-of-type(n+24) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t23:checked ~ .daywrap:nth-of-type(n+24) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t23:checked ~ .daywrap:nth-of-type(n+24) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t23:checked ~ .daywrap:nth-of-type(n+24) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t23:checked ~ .daypick .dp[for="t23"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t24:checked ~ .daywrap:nth-of-type(-n+24) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t24:checked ~ .daywrap:nth-of-type(-n+24) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t24:checked ~ .daywrap:nth-of-type(-n+24) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t24:checked ~ .daywrap:nth-of-type(-n+24) .cell .status{opacity:1}
+html:not(.js) #t24:checked ~ .daywrap:nth-of-type(-n+24) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t24:checked ~ .daywrap:nth-of-type(-n+24) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t24:checked ~ .daywrap:nth-of-type(-n+24) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t24:checked ~ .daywrap:nth-of-type(-n+24) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t24:checked ~ .daywrap:nth-of-type(-n+24) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t24:checked ~ .daywrap:nth-of-type(n+25) .cell{opacity:.55}
+html:not(.js) #t24:checked ~ .daywrap:nth-of-type(n+25) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t24:checked ~ .daywrap:nth-of-type(n+25) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t24:checked ~ .daywrap:nth-of-type(n+25) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t24:checked ~ .daywrap:nth-of-type(n+25) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t24:checked ~ .daywrap:nth-of-type(n+25) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t24:checked ~ .daywrap:nth-of-type(n+25) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t24:checked ~ .daywrap:nth-of-type(n+25) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t24:checked ~ .daywrap:nth-of-type(n+25) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t24:checked ~ .daypick .dp[for="t24"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t25:checked ~ .daywrap:nth-of-type(-n+25) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t25:checked ~ .daywrap:nth-of-type(-n+25) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t25:checked ~ .daywrap:nth-of-type(-n+25) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t25:checked ~ .daywrap:nth-of-type(-n+25) .cell .status{opacity:1}
+html:not(.js) #t25:checked ~ .daywrap:nth-of-type(-n+25) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t25:checked ~ .daywrap:nth-of-type(-n+25) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t25:checked ~ .daywrap:nth-of-type(-n+25) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t25:checked ~ .daywrap:nth-of-type(-n+25) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t25:checked ~ .daywrap:nth-of-type(-n+25) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t25:checked ~ .daywrap:nth-of-type(n+26) .cell{opacity:.55}
+html:not(.js) #t25:checked ~ .daywrap:nth-of-type(n+26) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t25:checked ~ .daywrap:nth-of-type(n+26) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t25:checked ~ .daywrap:nth-of-type(n+26) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t25:checked ~ .daywrap:nth-of-type(n+26) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t25:checked ~ .daywrap:nth-of-type(n+26) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t25:checked ~ .daywrap:nth-of-type(n+26) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t25:checked ~ .daywrap:nth-of-type(n+26) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t25:checked ~ .daywrap:nth-of-type(n+26) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t25:checked ~ .daypick .dp[for="t25"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t26:checked ~ .daywrap:nth-of-type(-n+26) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t26:checked ~ .daywrap:nth-of-type(-n+26) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t26:checked ~ .daywrap:nth-of-type(-n+26) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t26:checked ~ .daywrap:nth-of-type(-n+26) .cell .status{opacity:1}
+html:not(.js) #t26:checked ~ .daywrap:nth-of-type(-n+26) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t26:checked ~ .daywrap:nth-of-type(-n+26) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t26:checked ~ .daywrap:nth-of-type(-n+26) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t26:checked ~ .daywrap:nth-of-type(-n+26) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t26:checked ~ .daywrap:nth-of-type(-n+26) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t26:checked ~ .daywrap:nth-of-type(n+27) .cell{opacity:.55}
+html:not(.js) #t26:checked ~ .daywrap:nth-of-type(n+27) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t26:checked ~ .daywrap:nth-of-type(n+27) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t26:checked ~ .daywrap:nth-of-type(n+27) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t26:checked ~ .daywrap:nth-of-type(n+27) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t26:checked ~ .daywrap:nth-of-type(n+27) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t26:checked ~ .daywrap:nth-of-type(n+27) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t26:checked ~ .daywrap:nth-of-type(n+27) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t26:checked ~ .daywrap:nth-of-type(n+27) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t26:checked ~ .daypick .dp[for="t26"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t27:checked ~ .daywrap:nth-of-type(-n+27) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t27:checked ~ .daywrap:nth-of-type(-n+27) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t27:checked ~ .daywrap:nth-of-type(-n+27) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t27:checked ~ .daywrap:nth-of-type(-n+27) .cell .status{opacity:1}
+html:not(.js) #t27:checked ~ .daywrap:nth-of-type(-n+27) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t27:checked ~ .daywrap:nth-of-type(-n+27) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t27:checked ~ .daywrap:nth-of-type(-n+27) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t27:checked ~ .daywrap:nth-of-type(-n+27) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t27:checked ~ .daywrap:nth-of-type(-n+27) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t27:checked ~ .daywrap:nth-of-type(n+28) .cell{opacity:.55}
+html:not(.js) #t27:checked ~ .daywrap:nth-of-type(n+28) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t27:checked ~ .daywrap:nth-of-type(n+28) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t27:checked ~ .daywrap:nth-of-type(n+28) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t27:checked ~ .daywrap:nth-of-type(n+28) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t27:checked ~ .daywrap:nth-of-type(n+28) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t27:checked ~ .daywrap:nth-of-type(n+28) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t27:checked ~ .daywrap:nth-of-type(n+28) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t27:checked ~ .daywrap:nth-of-type(n+28) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t27:checked ~ .daypick .dp[for="t27"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t28:checked ~ .daywrap:nth-of-type(-n+28) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t28:checked ~ .daywrap:nth-of-type(-n+28) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t28:checked ~ .daywrap:nth-of-type(-n+28) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t28:checked ~ .daywrap:nth-of-type(-n+28) .cell .status{opacity:1}
+html:not(.js) #t28:checked ~ .daywrap:nth-of-type(-n+28) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t28:checked ~ .daywrap:nth-of-type(-n+28) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t28:checked ~ .daywrap:nth-of-type(-n+28) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t28:checked ~ .daywrap:nth-of-type(-n+28) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t28:checked ~ .daywrap:nth-of-type(-n+28) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t28:checked ~ .daywrap:nth-of-type(n+29) .cell{opacity:.55}
+html:not(.js) #t28:checked ~ .daywrap:nth-of-type(n+29) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t28:checked ~ .daywrap:nth-of-type(n+29) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t28:checked ~ .daywrap:nth-of-type(n+29) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t28:checked ~ .daywrap:nth-of-type(n+29) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t28:checked ~ .daywrap:nth-of-type(n+29) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t28:checked ~ .daywrap:nth-of-type(n+29) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t28:checked ~ .daywrap:nth-of-type(n+29) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t28:checked ~ .daywrap:nth-of-type(n+29) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t28:checked ~ .daypick .dp[for="t28"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t29:checked ~ .daywrap:nth-of-type(-n+29) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t29:checked ~ .daywrap:nth-of-type(-n+29) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t29:checked ~ .daywrap:nth-of-type(-n+29) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t29:checked ~ .daywrap:nth-of-type(-n+29) .cell .status{opacity:1}
+html:not(.js) #t29:checked ~ .daywrap:nth-of-type(-n+29) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t29:checked ~ .daywrap:nth-of-type(-n+29) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t29:checked ~ .daywrap:nth-of-type(-n+29) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t29:checked ~ .daywrap:nth-of-type(-n+29) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t29:checked ~ .daywrap:nth-of-type(-n+29) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t29:checked ~ .daywrap:nth-of-type(n+30) .cell{opacity:.55}
+html:not(.js) #t29:checked ~ .daywrap:nth-of-type(n+30) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t29:checked ~ .daywrap:nth-of-type(n+30) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t29:checked ~ .daywrap:nth-of-type(n+30) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t29:checked ~ .daywrap:nth-of-type(n+30) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t29:checked ~ .daywrap:nth-of-type(n+30) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t29:checked ~ .daywrap:nth-of-type(n+30) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t29:checked ~ .daywrap:nth-of-type(n+30) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t29:checked ~ .daywrap:nth-of-type(n+30) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t29:checked ~ .daypick .dp[for="t29"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t30:checked ~ .daywrap:nth-of-type(-n+30) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t30:checked ~ .daywrap:nth-of-type(-n+30) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t30:checked ~ .daywrap:nth-of-type(-n+30) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t30:checked ~ .daywrap:nth-of-type(-n+30) .cell .status{opacity:1}
+html:not(.js) #t30:checked ~ .daywrap:nth-of-type(-n+30) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t30:checked ~ .daywrap:nth-of-type(-n+30) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t30:checked ~ .daywrap:nth-of-type(-n+30) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t30:checked ~ .daywrap:nth-of-type(-n+30) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t30:checked ~ .daywrap:nth-of-type(-n+30) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t30:checked ~ .daywrap:nth-of-type(n+31) .cell{opacity:.55}
+html:not(.js) #t30:checked ~ .daywrap:nth-of-type(n+31) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t30:checked ~ .daywrap:nth-of-type(n+31) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t30:checked ~ .daywrap:nth-of-type(n+31) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t30:checked ~ .daywrap:nth-of-type(n+31) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t30:checked ~ .daywrap:nth-of-type(n+31) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t30:checked ~ .daywrap:nth-of-type(n+31) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t30:checked ~ .daywrap:nth-of-type(n+31) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t30:checked ~ .daywrap:nth-of-type(n+31) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t30:checked ~ .daypick .dp[for="t30"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+html:not(.js) #t31:checked ~ .daywrap:nth-of-type(-n+31) .cell{opacity:1;border-color:rgba(212,116,79,.4);box-shadow:var(--glow);background:var(--cell-open)}
+html:not(.js) #t31:checked ~ .daywrap:nth-of-type(-n+31) .cell .flake{opacity:0;-webkit-transform:scale(.35) translateY(8px);transform:scale(.35) translateY(8px);filter:blur(2px)}
+html:not(.js) #t31:checked ~ .daywrap:nth-of-type(-n+31) .cell .drop{opacity:1;-webkit-transform:scale(1);transform:scale(1)}
+html:not(.js) #t31:checked ~ .daywrap:nth-of-type(-n+31) .cell .status{opacity:1}
+html:not(.js) #t31:checked ~ .daywrap:nth-of-type(-n+31) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t31:checked ~ .daywrap:nth-of-type(-n+31) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t31:checked ~ .daywrap:nth-of-type(-n+31) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t31:checked ~ .daywrap:nth-of-type(-n+31) .kswitch.open:checked ~ .ov.day .card>.foot{display:block}
+html:not(.js) #t31:checked ~ .daywrap:nth-of-type(-n+31) .kswitch.open:checked ~ .ov.day .card::after{content:none}
+html:not(.js) #t31:checked ~ .daywrap:nth-of-type(n+32) .cell{opacity:.55}
+html:not(.js) #t31:checked ~ .daywrap:nth-of-type(n+32) .kswitch:is(.open,.close):checked ~ .cell .flake{opacity:1;-webkit-transform:none;transform:none;filter:none}
+html:not(.js) #t31:checked ~ .daywrap:nth-of-type(n+32) .kswitch:is(.open,.close):checked ~ .cell .drop{opacity:0;-webkit-transform:scale(.4);transform:scale(.4)}
+html:not(.js) #t31:checked ~ .daywrap:nth-of-type(n+32) .kswitch:is(.open,.close):checked ~ .cell .status{opacity:0}
+html:not(.js) #t31:checked ~ .daywrap:nth-of-type(n+32) .kswitch.open:checked ~ .ov.day .card>h2,html:not(.js) #t31:checked ~ .daywrap:nth-of-type(n+32) .kswitch.open:checked ~ .ov.day .card>.taste,html:not(.js) #t31:checked ~ .daywrap:nth-of-type(n+32) .kswitch.open:checked ~ .ov.day .card>.body,html:not(.js) #t31:checked ~ .daywrap:nth-of-type(n+32) .kswitch.open:checked ~ .ov.day .card>.foot{display:none}
+html:not(.js) #t31:checked ~ .daywrap:nth-of-type(n+32) .kswitch.open:checked ~ .ov.day .card::after{content:"эта капля придёт в свой день";display:block;margin-top:.8rem;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:center;letter-spacing:.01em}
+html:not(.js) #t31:checked ~ .daypick .dp[for="t31"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.kswitch:focus-visible ~ .cell{-webkit-outline:2px solid var(--accent-soft);outline:2px solid var(--accent-soft);outline-offset:2px}
+
+.ov{
+  position:fixed;top:0;right:0;bottom:0;left:0;
+  background:rgba(46,43,39,.55);
+  display:none;
+  padding:1rem;z-index:50;
+  overflow:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain
+}
+.ov.show,.ov:target{
+  display:-webkit-flex;display:flex;
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center
+}
+.ov.intro{z-index:70}
+.card{
+  width:100%;max-width:38rem;margin:0 auto;
+  max-height:calc(100vh - 5rem);
+  max-height:calc(100dvh - 2rem);
+  overflow:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:1.5rem 1.4rem 1.7rem;
+  box-shadow:0 2px 6px rgba(60,40,20,.05), 0 24px 60px rgba(60,40,20,.14);
+  -webkit-animation:pop .22s ease;animation:pop .22s ease
+}
+@-webkit-keyframes pop{from{-webkit-transform:scale(.96)}to{-webkit-transform:scale(1)}}
+@keyframes pop{from{transform:scale(.96)}to{transform:scale(1)}}
+.card .top{
+  display:-webkit-flex;display:flex;
+  -webkit-justify-content:space-between;justify-content:space-between;
+  -webkit-align-items:center;align-items:center;
+  gap:.6rem;-webkit-flex-wrap:wrap;flex-wrap:wrap;
+  font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:1.1rem;padding-bottom:.75rem;border-bottom:1px solid var(--line);
+  line-height:1.4
+}
+.card .top b{color:var(--accent);font-weight:600}
+.card .x{
+  background:none;border:0;color:var(--muted);font-size:1.35rem;cursor:pointer;
+  padding:0 .2rem;text-decoration:none;line-height:1;
+  -webkit-appearance:none;appearance:none;touch-action:manipulation
+}
+.card h2{font-size:1.18rem;margin:0 0 .2rem;letter-spacing:.02em;font-weight:600;color:var(--ink)}
+.card .taste{font-size:.74rem;color:var(--accent3);letter-spacing:.14em;text-transform:uppercase;margin:.25rem 0 1rem;font-weight:500}
+.card .body{font-size:1.04rem;color:var(--ink);line-height:1.72}
+.card .body p{margin:.65rem 0}
+.card .foot{font-size:.72rem;color:var(--muted);margin-top:1.2rem;padding-top:.85rem;border-top:1px solid var(--line);letter-spacing:.03em;line-height:1.65}
+.card .foot:empty{display:none}
+
+.intro-body b{color:var(--accent);font-weight:600}
+
+.intro-card{
+  display:-webkit-flex;display:flex;
+  -webkit-flex-direction:column;flex-direction:column;
+  max-height:calc(100vh - 4rem);
+  max-height:calc(100dvh - 4rem);
+  padding:0;overflow:hidden
+}
+.intro-card .card-content{
+  padding:1.5rem 1.4rem .5rem;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  flex:1
+}
+.intro-card .card-footer{
+  padding:1rem 1.4rem 1.5rem;
+  background:var(--panel);
+  border-top:1px solid var(--line);
+  border-radius:0 0 16px 16px;
+  flex:none
+}
+
+.meltbtn{
+  display:-webkit-inline-flex;display:inline-flex;
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+  width:2rem;height:2rem;flex:none;margin-left:auto;
+  font-size:1.1rem;line-height:1;color:var(--snow);cursor:pointer;
+  border:1px solid rgba(168,196,222,.45);border-radius:50%;
+  background:rgba(168,196,222,.10);text-decoration:none;
+  -webkit-appearance:none;appearance:none;touch-action:manipulation
+}
+.meltbtn:active{color:var(--accent-soft);border-color:var(--accent-soft)}
+.card .top .meltbtn{margin-left:auto}
+
+
+
+.timerbox{margin:.8rem 0 .4rem;text-align:center}
+.tnum{display:block;font-size:2.7rem;color:var(--accent);letter-spacing:.08em;font-weight:600;min-height:3.1rem;line-height:1.15}
+.tbar{display:none;height:6px;max-width:230px;margin:.5rem auto 0;border-radius:99px;background:rgba(212,116,79,.14);overflow:hidden}
+.tbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent-soft),var(--accent))}
+html:not(.js) .tbar{display:block}
+html:not(.js) .tbar i{animation:none}
+html:not(.js) .tnum{
+  counter-reset:none;
+  width:5.94rem;height:2.97rem;min-height:0;margin:.1rem auto .05rem;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22110%22%20height%3D%226655%22%20viewBox%3D%220%200%20110%206655%22%20font-family%3D%22ui-monospace%2C%20Menlo%2C%20Consolas%2C%20monospace%22%20font-size%3D%2250%22%20font-weight%3D%22600%22%20fill%3D%22%23d4744f%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%2255%22%20y%3D%2245%22%3E120%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%22100%22%3E119%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%22155%22%3E118%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%22210%22%3E117%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%22265%22%3E116%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%22320%22%3E115%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%22375%22%3E114%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%22430%22%3E113%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%22485%22%3E112%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%22540%22%3E111%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%22595%22%3E110%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%22650%22%3E109%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%22705%22%3E108%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%22760%22%3E107%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%22815%22%3E106%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%22870%22%3E105%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%22925%22%3E104%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%22980%22%3E103%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%221035%22%3E102%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%221090%22%3E101%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%221145%22%3E100%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%221200%22%3E99%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%221255%22%3E98%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%221310%22%3E97%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%221365%22%3E96%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%221420%22%3E95%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%221475%22%3E94%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%221530%22%3E93%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%221585%22%3E92%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%221640%22%3E91%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%221695%22%3E90%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%221750%22%3E89%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%221805%22%3E88%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%221860%22%3E87%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%221915%22%3E86%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%221970%22%3E85%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%222025%22%3E84%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%222080%22%3E83%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%222135%22%3E82%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%222190%22%3E81%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%222245%22%3E80%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%222300%22%3E79%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%222355%22%3E78%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%222410%22%3E77%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%222465%22%3E76%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%222520%22%3E75%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%222575%22%3E74%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%222630%22%3E73%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%222685%22%3E72%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%222740%22%3E71%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%222795%22%3E70%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%222850%22%3E69%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%222905%22%3E68%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%222960%22%3E67%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%223015%22%3E66%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%223070%22%3E65%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%223125%22%3E64%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%223180%22%3E63%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%223235%22%3E62%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%223290%22%3E61%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%223345%22%3E60%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%223400%22%3E59%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%223455%22%3E58%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%223510%22%3E57%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%223565%22%3E56%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%223620%22%3E55%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%223675%22%3E54%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%223730%22%3E53%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%223785%22%3E52%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%223840%22%3E51%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%223895%22%3E50%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%223950%22%3E49%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%224005%22%3E48%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%224060%22%3E47%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%224115%22%3E46%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%224170%22%3E45%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%224225%22%3E44%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%224280%22%3E43%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%224335%22%3E42%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%224390%22%3E41%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%224445%22%3E40%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%224500%22%3E39%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%224555%22%3E38%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%224610%22%3E37%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%224665%22%3E36%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%224720%22%3E35%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%224775%22%3E34%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%224830%22%3E33%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%224885%22%3E32%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%224940%22%3E31%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%224995%22%3E30%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%225050%22%3E29%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%225105%22%3E28%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%225160%22%3E27%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%225215%22%3E26%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%225270%22%3E25%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%225325%22%3E24%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%225380%22%3E23%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%225435%22%3E22%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%225490%22%3E21%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%225545%22%3E20%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%225600%22%3E19%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%225655%22%3E18%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%225710%22%3E17%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%225765%22%3E16%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%225820%22%3E15%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%225875%22%3E14%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%225930%22%3E13%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%225985%22%3E12%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%226040%22%3E11%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%226095%22%3E10%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%226150%22%3E9%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%226205%22%3E8%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%226260%22%3E7%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%226315%22%3E6%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%226370%22%3E5%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%226425%22%3E4%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%226480%22%3E3%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%226535%22%3E2%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%226590%22%3E1%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%226645%22%3E0%3C%2Ftext%3E%3C%2Fsvg%3E");
+  background-repeat:no-repeat;background-size:100% auto;background-position:50% var(--p0,0%)
+}
+.tnum::after{content:none}
+/* цифры идут по секундам: полоса спрайта смещается шагами — работает в любом WebKit */
+html:not(.js) .kswitch.open:checked ~ .ov .tnum{animation:countdown var(--dur) steps(var(--n0)) forwards}
+@keyframes countdown{from{background-position-y:var(--p0,0%)}to{background-position-y:100%}}
+@media(prefers-reduced-motion:reduce){
+  html:not(.js) .kswitch.open:checked ~ .ov .tnum{animation:none!important;background-position-y:var(--p0,0%)}
+}
+html:not(.js) .timer-start{display:none}
+/* отсчёт стартует только с открытой карточки: пока карточка закрыта, анимации нет */
+html:not(.js) .kswitch.open:checked ~ .ov .tbar i{animation:fill var(--dur) linear forwards}
+@keyframes fill{from{width:0}to{width:100%}}
+/* счётчик на счётчиках CSS не нужен: цифры рисует спрайт (см. выше) */
+
+.btn{
+  display:block;width:100%;text-align:center;
+  font:inherit;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.78rem 1.2rem;background:transparent;color:var(--accent);
+  border:1px solid var(--accent);border-radius:10px;cursor:pointer;text-decoration:none;
+  -webkit-transition:background .18s;transition:background .18s;
+  -webkit-appearance:none;appearance:none;touch-action:manipulation
+}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.intro-start{background:var(--accent);color:#fff;border-color:var(--accent);margin-top:0}
+
+.frame{
+  margin:.9rem 0;padding:2.2rem 1rem;border:1px dashed rgba(106,155,199,.45);
+  border-radius:10px;text-align:center;color:var(--muted);
+  font-size:.82rem;letter-spacing:.14em;background:rgba(168,196,222,.08)
+}
+
+.sec-title{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);margin:1.4rem 0 .5rem;font-weight:600}
+.note-label{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .3rem}
+.letter-box{
+  margin:.15rem 0 .2rem;padding:.85rem .95rem;
+  border:1px solid rgba(106,155,199,.25);border-radius:10px;
+  background:#fbf8f2;font-size:.92rem;white-space:pre-wrap;
+  color:var(--ink);line-height:1.7
+}
+
+.notes-hint{font-size:.76rem;color:var(--muted);line-height:1.65}
+.notes-tools{display:-webkit-flex;display:flex;gap:.6rem;margin-top:.6rem;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.notes-tools .btn{flex:1 1 12rem;margin-top:0}
+.notes-out{margin-top:.7rem;font-size:.82rem}
+.notes-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+.drop-stage{
+  position:relative;height:85px;margin:1rem 0 .5rem;overflow:hidden;
+  border-radius:10px;background:linear-gradient(180deg, rgba(168,196,222,.14), rgba(212,116,79,.06))
+}
+/* Падающая капля внизу 31-го, повернутая вправо */
+.drop-stage .fdrop{
+  position:absolute;left:50%;top:-18px;width:12px;height:12px;
+  border-radius:0 50% 50% 50%;
+  background:linear-gradient(180deg, var(--accent3), var(--accent-soft));
+  box-shadow:0 2px 10px rgba(106,155,199,.45);
+  -webkit-transform:rotate(45deg);transform:rotate(45deg);
+  -webkit-animation:fall 4s linear infinite;animation:fall 4s linear infinite
+}
+@-webkit-keyframes fall{
+  0%{-webkit-transform:translate(-50%,-18px) rotate(45deg);opacity:0}
+  12%{opacity:1}85%{opacity:1}
+  100%{-webkit-transform:translate(-50%,85px) rotate(45deg);opacity:0}
+}
+@keyframes fall{
+  0%{transform:translate(-50%,-18px) rotate(45deg);opacity:0}
+  12%{opacity:1}85%{opacity:1}
+  100%{transform:translate(-50%,85px) rotate(45deg);opacity:0}
+}
+
+.tg{
+  display:block;margin-top:.9rem;padding:.78rem 1.2rem;text-align:center;
+  border:1px solid var(--accent2);border-radius:10px;color:#b07f2a;
+  background:rgba(224,169,74,.08);text-decoration:none;
+  font-size:.88rem;letter-spacing:.08em
+}
+
+.share-prompt{margin-top:.9rem;font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-align:center;opacity:.9;font-style:italic}
+
+.foot-end{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line);text-align:center;font-size:.66rem;color:var(--muted);letter-spacing:.06em;line-height:1.8}
+.foot-end .sig{color:var(--accent);opacity:.9}
+.foot-end .disc{max-width:30rem;margin:.9rem auto 0;font-size:.62rem;line-height:1.7;opacity:.85}
+.foot-end .share{max-width:30rem;margin:.9rem auto 0;font-size:.64rem;line-height:1.7;color:#b07f2a;opacity:.9}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(1.2rem + var(--safe-b));
+  -webkit-transform:translateX(-50%) translateY(20px);transform:translateX(-50%) translateY(20px);
+  background:var(--panel);border:1px solid var(--accent-soft);color:var(--ink);
+  padding:.78rem 1.1rem;border-radius:12px;font-size:.78rem;letter-spacing:.04em;
+  opacity:0;pointer-events:none;
+  -webkit-transition:opacity .3s, -webkit-transform .3s;
+  transition:opacity .3s, transform .3s;
+  z-index:80;max-width:90vw;text-align:center;
+  box-shadow:0 8px 30px rgba(60,40,20,.12)
+}
+.toast.show{opacity:1;-webkit-transform:translateX(-50%) translateY(0);transform:translateX(-50%) translateY(0)}
+
+.nojs{padding:.75rem 1rem;background:#efe6d6;border-bottom:1px solid var(--line);color:var(--muted);text-align:center;font-size:.68rem;line-height:1.65}
+.nojs b{color:var(--ink)}
+.daypick{display:none}
+html:not(.js) .daypick{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;grid-column:1/-1;gap:.4rem;margin:0 0 .35rem;padding:.55rem .6rem;background:rgba(212,116,79,.07);border:1px solid rgba(212,116,79,.18);border-radius:12px}
+.daypick .dp-title{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:center}
+.daypick .dp-row{display:-webkit-grid;display:grid;-webkit-grid-template-columns:repeat(7,1fr);grid-template-columns:repeat(7,1fr);gap:.26rem}
+.daypick .dp{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;height:1.55rem;border:1px solid rgba(212,116,79,.4);border-radius:7px;color:var(--accent);font-size:.64rem;cursor:pointer;background:rgba(255,255,255,.7);-webkit-user-select:none;user-select:none}
+.daypick .dp:active{background:var(--accent);color:#fff}
+
+#closed{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+  *{-webkit-animation-duration:.01ms !important;animation-duration:.01ms !important;
+    -webkit-transition-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+<script>
+try{document.documentElement.className += " js";}catch(e){}
+</script>
+</head>
+<body>
+<div id="closed"></div>
+
+<noscript>
+  <div class="nojs">
+    <b>JavaScript отключён</b> — поэтому календарь не может проверить сегодняшний
+    день сам. Отметь его в строке над календарём: тогда откроются только капли до
+    этого дня, а будущие останутся снежинками. Прогресс не сохранится: придётся
+    отмечать число заново при каждом открытии. Включить JavaScript:
+    Настройки → Safari → Дополнения.
+  </div>
+</noscript>
+
+<div class="progress-warn" id="progressWarn">⚠ Этот браузер не запоминает, какие капли ты 
+открыл(а): прогресс придётся отмечать заново при каждом открытии.</div>
+
+<div class="save-warn" id="saveWarn">⚠ В этом браузере записи не сохраняются: выгрузи их 
+в файл (кнопка «выгрузить в файл» в панели «записи») — или открой по ссылке, тогда 
+сохраняются сами.</div>
+
+<div class="test-bar" id="testBar">
+  <span>Тест · все капли открыты · каждый заход с чистого листа</span>
+  <button id="testReset" type="button">сбросить</button>
+</div>
+
+<div class="wrap">
+
+  <header class="hdr">
+    <div class="kicker">адвент-календарь · январь</div>
+    <h1>КАПЛИ</h1>
+    <div class="sub">31 день января · по одной капле в день</div>
+    <a class="how" id="howBtn" href="#intro">как это работает</a>
+    <button class="how" type="button" id="resetProgress">сбросить прогресс</button>
+    <a class="how" id="notesBtn" href="#notes">записи</a>
+    <a class="how" id="downloadBtn" href="index.html" download="Kapli-advent-yanvar.html">скачать файл</a>
+  </header>
+
+  <nav class="grid" id="grid" aria-label="календарь капель">
+    <input type="radio" id="meltall" class="kswitch all" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t1" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t2" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t3" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t4" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t5" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t6" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t7" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t8" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t9" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t10" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t11" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t12" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t13" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t14" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t15" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t16" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t17" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t18" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t19" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t20" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t21" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t22" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t23" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t24" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t25" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t26" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t27" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t28" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t29" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t30" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="kaplday" id="t31" class="kswitch tmark" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <section class="daypick"><span class="dp-title">отметь сегодняшнее число января</span><div class="dp-row"><label class="dp" for="t1">1</label>
+<label class="dp" for="t2">2</label>
+<label class="dp" for="t3">3</label>
+<label class="dp" for="t4">4</label>
+<label class="dp" for="t5">5</label>
+<label class="dp" for="t6">6</label>
+<label class="dp" for="t7">7</label>
+<label class="dp" for="t8">8</label>
+<label class="dp" for="t9">9</label>
+<label class="dp" for="t10">10</label>
+<label class="dp" for="t11">11</label>
+<label class="dp" for="t12">12</label>
+<label class="dp" for="t13">13</label>
+<label class="dp" for="t14">14</label>
+<label class="dp" for="t15">15</label>
+<label class="dp" for="t16">16</label>
+<label class="dp" for="t17">17</label>
+<label class="dp" for="t18">18</label>
+<label class="dp" for="t19">19</label>
+<label class="dp" for="t20">20</label>
+<label class="dp" for="t21">21</label>
+<label class="dp" for="t22">22</label>
+<label class="dp" for="t23">23</label>
+<label class="dp" for="t24">24</label>
+<label class="dp" for="t25">25</label>
+<label class="dp" for="t26">26</label>
+<label class="dp" for="t27">27</label>
+<label class="dp" for="t28">28</label>
+<label class="dp" for="t29">29</label>
+<label class="dp" for="t30">30</label>
+<label class="dp" for="t31">31</label></div></section>
+    <div class="daywrap">
+    <input type="radio" name="k1" id="k1a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k1" id="k1b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c1" for="k1a" role="button" tabindex="0" aria-label="капля 1"><span class="num">01</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d1" role="dialog" aria-modal="true" aria-label="капля 1">
+  <div class="card">
+    <div class="top"><span>01 января</span><b>капля 1</b><label class="x" for="k1b" aria-label="закрыть">✕</label></div>
+    <h2>начало</h2>
+    <div class="taste"></div>
+    <div class="body">
+      <p>Сегодня первая капля. Она ничего не просит: просто посмотри на экран. Ты уже здесь — и этого достаточно. Завтра придёт вторая.</p>
+    </div>
+    <div class="foot">первая капля ничего не требует. она просто говорит: посмотри.</div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k2" id="k2a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k2" id="k2b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c2" for="k2a" role="button" tabindex="0" aria-label="капля 2"><span class="num">02</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d2" role="dialog" aria-modal="true" aria-label="капля 2">
+  <div class="card">
+    <div class="top"><span>02 января</span><b>капля 2</b><label class="x" for="k2b" aria-label="закрыть">✕</label></div>
+    <h2>предмет</h2>
+    <div class="taste">привкус: радость</div>
+    <div class="body">
+      <p>Найди в доме вещь, которая тебе не нравится, но ты её не выбрасываешь. Сегодня не трогай её. Скажи ей — вслух или про себя, как получится — зачем она всё ещё здесь. Можно просто пожать плечами: это тоже ответ.</p>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k3" id="k3a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k3" id="k3b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c3" for="k3a" role="button" tabindex="0" aria-label="капля 3"><span class="num">03</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d3" role="dialog" aria-modal="true" aria-label="капля 3">
+  <div class="card">
+    <div class="top"><span>03 января</span><b>капля 3</b><label class="x" for="k3b" aria-label="закрыть">✕</label></div>
+    <h2>слово-якорь</h2>
+    <div class="taste">привкус: переоценка</div>
+    <div class="body">
+      <p>Есть слово, которым ты чаще всего оправдывался(ась) в прошлом году. Произнеси шёпотом и послушай, как оно звучит, когда рядом нет причины.</p>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k4" id="k4a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k4" id="k4b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c4" for="k4a" role="button" tabindex="0" aria-label="капля 4"><span class="num">04</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d4" role="dialog" aria-modal="true" aria-label="капля 4">
+  <div class="card">
+    <div class="top"><span>04 января</span><b>капля 4</b><label class="x" for="k4b" aria-label="закрыть">✕</label></div>
+    <h2>граница</h2>
+    <div class="taste">привкус: смирение</div>
+    <div class="body">
+      <p>Одно «нет», которое ты не сказал(а) в прошлом году. Говорить его сейчас не нужно. Напиши его на бумаге и оставь на видном месте — 31-го мы к нему вернёмся.</p>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k5" id="k5a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k5" id="k5b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c5" for="k5a" role="button" tabindex="0" aria-label="капля 5"><span class="num">05</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d5" role="dialog" aria-modal="true" aria-label="капля 5">
+  <div class="card">
+    <div class="top"><span>05 января</span><b>капля 5</b><label class="x" for="k5b" aria-label="закрыть">✕</label></div>
+    <h2>тело</h2>
+    <div class="taste">привкус: покой</div>
+    <div class="body">
+      <p>Встань у окна и ничего не делай 90 секунд. Не дыши «правильно», не считай. Просто стой. Таймер сам скажет, когда можно уйти.</p>
+      <div class="timerbox" data-timer="90" style="--dur:90s;--n0:90;--p0:25%"><span class="tnum"></span><span class="tbar"><i></i></span></div>
+      <button class="btn timer-start" type="button">начать отсчёт</button>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k6" id="k6a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k6" id="k6b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c6" for="k6a" role="button" tabindex="0" aria-label="капля 6"><span class="num">06</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d6" role="dialog" aria-modal="true" aria-label="капля 6">
+  <div class="card">
+    <div class="top"><span>06 января</span><b>капля 6</b><label class="x" for="k6b" aria-label="закрыть">✕</label></div>
+    <h2>письмо</h2>
+    <div class="taste">привкус: задуматься</div>
+    <div class="body">
+      <p>Напиши себе короткое письмо — шесть строк, дата сверху. Начни с «ты тогда не знал(а)…». 31-го письмо вернётся к тебе — из поля ниже или из заметок телефона.</p>
+      <div class="write-here"><span class="wh-label">куда писать</span><span class="wh-text wh-nojs">Открой «Заметки» на телефоне → новая заметка, назови её «Капли». Напиши там: шесть строк, сверху дата. Начни с «ты тогда не знал(а)…».</span><span class="wh-text wh-js">Пиши прямо здесь — сохранится в этом браузере, на этом устройстве. Или в «Заметках» телефона, там точно останется. Напиши: шесть строк, сверху дата. Начни с «ты тогда не знал(а)…».</span></div><div class="note-field"><textarea data-note="kaps_note_6" rows="6" placeholder="пиши здесь — сохранится в этом браузере"></textarea><span class="note-state"></span></div>
+    </div>
+    <div class="foot">писать не обязательно. пустое письмо — тоже письмо.</div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k7" id="k7a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k7" id="k7b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c7" for="k7a" role="button" tabindex="0" aria-label="капля 7"><span class="num">07</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d7" role="dialog" aria-modal="true" aria-label="капля 7">
+  <div class="card">
+    <div class="top"><span>07 января</span><b>капля 7</b><label class="x" for="k7b" aria-label="закрыть">✕</label></div>
+    <h2>тишина</h2>
+    <div class="taste"></div>
+    <div class="body">
+      <p>Сегодня в капле тишина. Она длится 60 секунд. Нажми — и просто побудь. Потом можно закрыть.</p>
+      <div class="timerbox" data-timer="60" style="--dur:60s;--n0:60;--p0:50%"><span class="tnum"></span><span class="tbar"><i></i></span></div>
+      <button class="btn timer-start" type="button">начать отсчёт</button>
+    </div>
+    <div class="foot">ничего не нужно. просто минута.</div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k8" id="k8a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k8" id="k8b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c8" for="k8a" role="button" tabindex="0" aria-label="капля 8"><span class="num">08</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d8" role="dialog" aria-modal="true" aria-label="капля 8">
+  <div class="card">
+    <div class="top"><span>08 января</span><b>капля 8</b><label class="x" for="k8b" aria-label="закрыть">✕</label></div>
+    <h2>предмет</h2>
+    <div class="taste">привкус: радость</div>
+    <div class="body">
+      <p>Вещь, которую ты купил(а) в прошлом году и ни разу не доставал(а). Не распаковывай. Просто посмотри на пакет: он всё ещё ждёт — и это нормально.</p>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k9" id="k9a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k9" id="k9b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c9" for="k9a" role="button" tabindex="0" aria-label="капля 9"><span class="num">09</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d9" role="dialog" aria-modal="true" aria-label="капля 9">
+  <div class="card">
+    <div class="top"><span>09 января</span><b>капля 9</b><label class="x" for="k9b" aria-label="закрыть">✕</label></div>
+    <h2>слово</h2>
+    <div class="taste">привкус: задуматься</div>
+    <div class="body">
+      <p>Имя, которым тебя называли в детстве, когда были недовольны. Не произноси вслух. Вспомни, как оно звучало. Этого достаточно.</p>
+    </div>
+    <div class="foot">если станет тяжело — это не провал. закрой и вернись завтра.</div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k10" id="k10a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k10" id="k10b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c10" for="k10a" role="button" tabindex="0" aria-label="капля 10"><span class="num">10</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d10" role="dialog" aria-modal="true" aria-label="капля 10">
+  <div class="card">
+    <div class="top"><span>10 января</span><b>капля 10</b><label class="x" for="k10b" aria-label="закрыть">✕</label></div>
+    <h2>граница</h2>
+    <div class="taste">привкус: переоценка</div>
+    <div class="body">
+      <p>Вспомни просьбу, на которую ты ответил(а) «да», хотя внутри уже было «нет». Отменять «да» не нужно. Запиши просьбу на листке и положи под горшок с растением (в карман сумки) — 31-го мы к нему вернёмся.</p>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k11" id="k11a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k11" id="k11b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c11" for="k11a" role="button" tabindex="0" aria-label="капля 11"><span class="num">11</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d11" role="dialog" aria-modal="true" aria-label="капля 11">
+  <div class="card">
+    <div class="top"><span>11 января</span><b>капля 11</b><label class="x" for="k11b" aria-label="закрыть">✕</label></div>
+    <h2>тело: движение</h2>
+    <div class="taste">привкус: покой</div>
+    <div class="body">
+      <p>60 секунд подвигайся как угодно. Не «танцуй» и не «разминайся» — просто двигайся, как получается, как подскажет тело. Таймер скажет, когда можно остановиться.</p>
+      <div class="timerbox" data-timer="60" style="--dur:60s;--n0:60;--p0:50%"><span class="tnum"></span><span class="tbar"><i></i></span></div>
+      <button class="btn timer-start" type="button">начать отсчёт</button>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k12" id="k12a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k12" id="k12b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c12" for="k12a" role="button" tabindex="0" aria-label="капля 12"><span class="num">12</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d12" role="dialog" aria-modal="true" aria-label="капля 12">
+  <div class="card">
+    <div class="top"><span>12 января</span><b>капля 12</b><label class="x" for="k12b" aria-label="закрыть">✕</label></div>
+    <h2>строка</h2>
+    <div class="taste">привкус: смирение</div>
+    <div class="body">
+      <p>Одна строка, которую тебе будет важно прочитать в конце января. Не письмо — просто строка. 31-го она вернётся к тебе.</p>
+      <div class="write-here"><span class="wh-label">куда писать</span><span class="wh-text wh-nojs">Открой «Заметки» на телефоне → новая заметка, назови её «Капли». Напиши там: одну строку — ту, что хочется прочитать в конце января.</span><span class="wh-text wh-js">Пиши прямо здесь — сохранится в этом браузере, на этом устройстве. Или в «Заметках» телефона, там точно останется. Напиши: одну строку — ту, что хочется прочитать в конце января.</span></div><div class="note-field"><textarea data-note="kaps_note_12" rows="6" placeholder="пиши здесь — сохранится в этом браузере"></textarea><span class="note-state"></span></div>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k13" id="k13a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k13" id="k13b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c13" for="k13a" role="button" tabindex="0" aria-label="капля 13"><span class="num">13</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d13" role="dialog" aria-modal="true" aria-label="капля 13">
+  <div class="card">
+    <div class="top"><span>13 января</span><b>капля 13</b><label class="x" for="k13b" aria-label="закрыть">✕</label></div>
+    <h2>предмет</h2>
+    <div class="taste">привкус: радость</div>
+    <div class="body">
+      <p>Вещь, которую ты так и не починил(а). Скажи ей: ты продержалась дольше, чем я думал(а).</p>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k14" id="k14a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k14" id="k14b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c14" for="k14a" role="button" tabindex="0" aria-label="капля 14"><span class="num">14</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d14" role="dialog" aria-modal="true" aria-label="капля 14">
+  <div class="card">
+    <div class="top"><span>14 января</span><b>капля 14</b><label class="x" for="k14b" aria-label="закрыть">✕</label></div>
+    <h2>слово</h2>
+    <div class="taste">привкус: задуматься</div>
+    <div class="body">
+      <p>Слово, которое ты говоришь, когда не хочешь говорить правду. Не ищи красивое и правильное. Найди привычное. Скажи его тихо — просто как звук, без правды.</p>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k15" id="k15a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k15" id="k15b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c15" for="k15a" role="button" tabindex="0" aria-label="капля 15"><span class="num">15</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d15" role="dialog" aria-modal="true" aria-label="капля 15">
+  <div class="card">
+    <div class="top"><span>15 января</span><b>капля 15</b><label class="x" for="k15b" aria-label="закрыть">✕</label></div>
+    <h2>граница</h2>
+    <div class="taste">привкус: смирение</div>
+    <div class="body">
+      <p>Есть разговор, который ты откладываешь. Начинать его сегодня не нужно. Напиши его название — три слова, не больше — на стикере и приклей к зеркалу. 31-го мы к нему вернёмся.</p>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k16" id="k16a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k16" id="k16b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c16" for="k16a" role="button" tabindex="0" aria-label="капля 16"><span class="num">16</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d16" role="dialog" aria-modal="true" aria-label="капля 16">
+  <div class="card">
+    <div class="top"><span>16 января</span><b>капля 16</b><label class="x" for="k16b" aria-label="закрыть">✕</label></div>
+    <h2>тело</h2>
+    <div class="taste">привкус: покой</div>
+    <div class="body">
+      <p>Сядь на пол на 90 секунд. Не нужно ничего особенного: просто сиди. Пол держит. Таймер скажет, когда можно встать.</p>
+      <div class="timerbox" data-timer="90" style="--dur:90s;--n0:90;--p0:25%"><span class="tnum"></span><span class="tbar"><i></i></span></div>
+      <button class="btn timer-start" type="button">начать отсчёт</button>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k17" id="k17a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k17" id="k17b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c17" for="k17a" role="button" tabindex="0" aria-label="капля 17"><span class="num">17</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d17" role="dialog" aria-modal="true" aria-label="капля 17">
+  <div class="card">
+    <div class="top"><span>17 января</span><b>капля 17</b><label class="x" for="k17b" aria-label="закрыть">✕</label></div>
+    <h2>письмо</h2>
+    <div class="taste">привкус: задуматься</div>
+    <div class="body">
+      <p>Есть человек, которому ты давно собираешься написать и всё откладываешь. Отправлять не нужно. Напиши ему шесть строк — просто чтобы сказать. Себе, не ему. 31-го это вернётся к тебе.</p>
+      <div class="write-here"><span class="wh-label">куда писать</span><span class="wh-text wh-nojs">Открой «Заметки» на телефоне → новая заметка, назови её «Капли». Напиши там: шесть строк ему — просто чтобы сказать. Никому не отправляй: это остаётся между тобой и заметкой.</span><span class="wh-text wh-js">Пиши прямо здесь — сохранится в этом браузере, на этом устройстве. Или в «Заметках» телефона, там точно останется. Напиши: шесть строк ему — просто чтобы сказать. Никому не отправляй: это остаётся между тобой и заметкой.</span></div><div class="note-field"><textarea data-note="kaps_note_17" rows="6" placeholder="пиши здесь — сохранится в этом браузере"></textarea><span class="note-state"></span></div>
+    </div>
+    <div class="foot">письмо не отправляется. оно для тебя.</div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k18" id="k18a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k18" id="k18b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c18" for="k18a" role="button" tabindex="0" aria-label="капля 18"><span class="num">18</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d18" role="dialog" aria-modal="true" aria-label="капля 18">
+  <div class="card">
+    <div class="top"><span>18 января</span><b>капля 18</b><label class="x" for="k18b" aria-label="закрыть">✕</label></div>
+    <h2>предмет</h2>
+    <div class="taste">привкус: радость</div>
+    <div class="body">
+      <p>Вещь, которая лежит на одном и том же месте с начала зимы. Не убирай. Посчитай, сколько недель она там — и заметь: она никуда не торопится. Иногда вещи умеют ждать лучше нас, и в этом есть тихая радость: можно никуда не спешить.</p>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k19" id="k19a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k19" id="k19b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c19" for="k19a" role="button" tabindex="0" aria-label="капля 19"><span class="num">19</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d19" role="dialog" aria-modal="true" aria-label="капля 19">
+  <div class="card">
+    <div class="top"><span>19 января</span><b>капля 19</b><label class="x" for="k19b" aria-label="закрыть">✕</label></div>
+    <h2>слово-якорь</h2>
+    <div class="taste">привкус: покой</div>
+    <div class="body">
+      <p>Слово, которое тебе хотелось бы услышать. Не пиши. Произнеси медленно — и не отвечай на него. Пусть просто прозвучит.</p>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k20" id="k20a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k20" id="k20b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c20" for="k20a" role="button" tabindex="0" aria-label="капля 20"><span class="num">20</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d20" role="dialog" aria-modal="true" aria-label="капля 20">
+  <div class="card">
+    <div class="top"><span>20 января</span><b>капля 20</b><label class="x" for="k20b" aria-label="закрыть">✕</label></div>
+    <h2>граница</h2>
+    <div class="taste">привкус: переоценка</div>
+    <div class="body">
+      <p>«Да», которое ты сказал(а) и до сих пор жалеешь. Забирать обратно не нужно. Запиши его. Положи листок с этим «да» в книгу — 31-го мы к нему вернёмся.</p>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k21" id="k21a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k21" id="k21b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c21" for="k21a" role="button" tabindex="0" aria-label="капля 21"><span class="num">21</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d21" role="dialog" aria-modal="true" aria-label="капля 21">
+  <div class="card">
+    <div class="top"><span>21 января</span><b>капля 21</b><label class="x" for="k21b" aria-label="закрыть">✕</label></div>
+    <h2>место</h2>
+    <div class="taste"></div>
+    <div class="body">
+      <p>Здесь лежало слово. Его убрали до тебя — и это нормально: не всё остаётся. Не угадывай, что это было. Просто посмотри на пустое место. Иногда пустое место — след.</p>
+      <div class="frame">место, где лежало слово</div>
+    </div>
+    <div class="foot">пусто — не значит «ничего не было».</div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k22" id="k22a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k22" id="k22b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c22" for="k22a" role="button" tabindex="0" aria-label="капля 22"><span class="num">22</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d22" role="dialog" aria-modal="true" aria-label="капля 22">
+  <div class="card">
+    <div class="top"><span>22 января</span><b>капля 22</b><label class="x" for="k22b" aria-label="закрыть">✕</label></div>
+    <h2>тело</h2>
+    <div class="taste">привкус: покой</div>
+    <div class="body">
+      <p>Две минуты без дел. Сядь удобно, отложи телефон, дай глазам отдохнуть. Мысли будут приходить — пусть приходят, отвечать им не нужно. Таймер сам скажет, когда закончится.</p>
+      <div class="timerbox" data-timer="120" style="--dur:120s;--n0:120;--p0:0%"><span class="tnum"></span><span class="tbar"><i></i></span></div>
+      <button class="btn timer-start" type="button">начать отсчёт</button>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k23" id="k23a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k23" id="k23b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c23" for="k23a" role="button" tabindex="0" aria-label="капля 23"><span class="num">23</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d23" role="dialog" aria-modal="true" aria-label="капля 23">
+  <div class="card">
+    <div class="top"><span>23 января</span><b>капля 23</b><label class="x" for="k23b" aria-label="закрыть">✕</label></div>
+    <h2>слово в февраль</h2>
+    <div class="taste">привкус: задуматься</div>
+    <div class="body">
+      <p>«В феврале я перестану…» — и одно слово. Не объясняй, не обещай. Просто одно слово. 31-го оно вернётся к тебе.</p>
+      <div class="write-here"><span class="wh-label">куда писать</span><span class="wh-text wh-nojs">Открой «Заметки» на телефоне → новая заметка, назови её «Капли». Напиши там: одно слово. Не объясняй и не обещай.</span><span class="wh-text wh-js">Пиши прямо здесь — сохранится в этом браузере, на этом устройстве. Или в «Заметках» телефона, там точно останется. Напиши: одно слово. Не объясняй и не обещай.</span></div><div class="note-field"><textarea data-note="kaps_note_23" rows="6" placeholder="пиши здесь — сохранится в этом браузере"></textarea><span class="note-state"></span></div>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k24" id="k24a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k24" id="k24b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c24" for="k24a" role="button" tabindex="0" aria-label="капля 24"><span class="num">24</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d24" role="dialog" aria-modal="true" aria-label="капля 24">
+  <div class="card">
+    <div class="top"><span>24 января</span><b>капля 24</b><label class="x" for="k24b" aria-label="закрыть">✕</label></div>
+    <h2>предмет</h2>
+    <div class="taste">привкус: радость</div>
+    <div class="body">
+      <p>Подарок, который тебе не понравился, но ты его хранишь. Не выбрасывай. Скажи ему: ты не подарок, ты — напоминание. И оставь на месте.</p>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k25" id="k25a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k25" id="k25b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c25" for="k25a" role="button" tabindex="0" aria-label="капля 25"><span class="num">25</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d25" role="dialog" aria-modal="true" aria-label="капля 25">
+  <div class="card">
+    <div class="top"><span>25 января</span><b>капля 25</b><label class="x" for="k25b" aria-label="закрыть">✕</label></div>
+    <h2>слово-якорь</h2>
+    <div class="taste">привкус: переоценка</div>
+    <div class="body">
+      <p>Слово, которое ты сказал(а) и сразу пожалел(а). Не отвергай его. Произнеси один раз — ровно столько, сколько оно весит.</p>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k26" id="k26a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k26" id="k26b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c26" for="k26a" role="button" tabindex="0" aria-label="капля 26"><span class="num">26</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d26" role="dialog" aria-modal="true" aria-label="капля 26">
+  <div class="card">
+    <div class="top"><span>26 января</span><b>капля 26</b><label class="x" for="k26b" aria-label="закрыть">✕</label></div>
+    <h2>граница: место</h2>
+    <div class="taste">привкус: смирение</div>
+    <div class="body">
+      <p>Найди в доме место, которое давно не попадало в твоё внимание: угол подоконника, полку, дверцу шкафа, пространство под столом. Не убирай и не открывай. Постой рядом 30 секунд. Таймер скажет, когда хватит.</p>
+      <div class="timerbox" data-timer="30" style="--dur:30s;--n0:30;--p0:75%"><span class="tnum"></span><span class="tbar"><i></i></span></div>
+      <button class="btn timer-start" type="button">начать отсчёт</button>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k27" id="k27a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k27" id="k27b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c27" for="k27a" role="button" tabindex="0" aria-label="капля 27"><span class="num">27</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d27" role="dialog" aria-modal="true" aria-label="капля 27">
+  <div class="card">
+    <div class="top"><span>27 января</span><b>капля 27</b><label class="x" for="k27b" aria-label="закрыть">✕</label></div>
+    <h2>тело: движение</h2>
+    <div class="taste">привкус: радость</div>
+    <div class="body">
+      <p>90 секунд подрыгайся. Не красиво, не в ритм — просто как получится. Таймер скажет, когда можно остановиться.</p>
+      <div class="timerbox" data-timer="90" style="--dur:90s;--n0:90;--p0:25%"><span class="tnum"></span><span class="tbar"><i></i></span></div>
+      <button class="btn timer-start" type="button">начать отсчёт</button>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k28" id="k28a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k28" id="k28b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c28" for="k28a" role="button" tabindex="0" aria-label="капля 28"><span class="num">28</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d28" role="dialog" aria-modal="true" aria-label="капля 28">
+  <div class="card">
+    <div class="top"><span>28 января</span><b>капля 28</b><label class="x" for="k28b" aria-label="закрыть">✕</label></div>
+    <h2>письмо</h2>
+    <div class="taste">привкус: задуматься</div>
+    <div class="body">
+      <p>Шесть строк: «я боялся(лась), что…» — и дальше, что захочешь. 31-го это вернётся к тебе.</p>
+      <div class="write-here"><span class="wh-label">куда писать</span><span class="wh-text wh-nojs">Открой «Заметки» на телефоне → новая заметка, назови её «Капли». Напиши там: шесть строк: «я боялся(лась), что…» — и дальше, что захочешь.</span><span class="wh-text wh-js">Пиши прямо здесь — сохранится в этом браузере, на этом устройстве. Или в «Заметках» телефона, там точно останется. Напиши: шесть строк: «я боялся(лась), что…» — и дальше, что захочешь.</span></div><div class="note-field"><textarea data-note="kaps_note_28" rows="6" placeholder="пиши здесь — сохранится в этом браузере"></textarea><span class="note-state"></span></div>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k29" id="k29a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k29" id="k29b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c29" for="k29a" role="button" tabindex="0" aria-label="капля 29"><span class="num">29</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d29" role="dialog" aria-modal="true" aria-label="капля 29">
+  <div class="card">
+    <div class="top"><span>29 января</span><b>капля 29</b><label class="x" for="k29b" aria-label="закрыть">✕</label></div>
+    <h2>предмет</h2>
+    <div class="taste">привкус: смирение</div>
+    <div class="body">
+      <p>Вещь, которую ты каждый день носишь с собой и ни разу не достаёшь. Возьми её в руки. Подержи. Положи обратно. Она не просила больше — и ты не должен(на).</p>
+    </div>
+    <div class="foot"></div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k30" id="k30a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k30" id="k30b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell" id="c30" for="k30a" role="button" tabindex="0" aria-label="капля 30"><span class="num">30</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d30" role="dialog" aria-modal="true" aria-label="капля 30">
+  <div class="card">
+    <div class="top"><span>30 января</span><b>капля 30</b><label class="x" for="k30b" aria-label="закрыть">✕</label></div>
+    <h2>взгляд назад</h2>
+    <div class="taste">привкус: задуматься</div>
+    <div class="body">
+      <p>Оглянись на январь. Не отчёт и не экзамен — просто заметить. Что изменилось? Пусть даже мелочь: стало чуть тише или чуть легче. А если не изменилось ничего — это тоже ответ. 31-го это вернётся к тебе вместе с письмом 6-го.</p>
+      <div class="write-here"><span class="wh-label">куда писать</span><span class="wh-text wh-nojs">Открой «Заметки» на телефоне → новая заметка, назови её «Капли». Напиши там: несколько строк: что изменилось за январь. 31-го откроешь их вместе с письмом 6-го.</span><span class="wh-text wh-js">Пиши прямо здесь — сохранится в этом браузере, на этом устройстве. Или в «Заметках» телефона, там точно останется. Напиши: несколько строк: что изменилось за январь. 31-го откроешь их вместе с письмом 6-го.</span></div><div class="note-field"><textarea data-note="kaps_note_30" rows="6" placeholder="пиши здесь — сохранится в этом браузере"></textarea><span class="note-state"></span></div>
+    </div>
+    <div class="foot">если не хочется — можно не писать. пустое тоже ответ.</div>
+  </div>
+</div>
+    </div>
+    <div class="daywrap">
+    <input type="radio" name="k31" id="k31a" class="kswitch open" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <input type="radio" name="k31" id="k31b" class="kswitch close" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <label class="cell final" id="c31" for="k31a" role="button" tabindex="0" aria-label="капля 31"><span class="num">31</span><span class="flake" aria-hidden="true">❅</span><span class="drop" aria-hidden="true"></span><span class="status">открыто</span></label>
+
+<div class="ov day" id="d31" role="dialog" aria-modal="true" aria-label="капля 31">
+  <div class="card">
+    <div class="top"><span>31 января</span><b>капля 31</b><label class="x" for="k31b" aria-label="закрыть">✕</label></div>
+    <h2>31 января · вечер</h2>
+    <div class="taste"></div>
+    <div class="body">
+      <p>Первая капля сказала: посмотри. Эта — последняя. Между ними тридцать дней, и они уже прошли.</p>
+      <div class="sec-title">твои записи</div>
+      <div class="notes" data-notes="1"></div>
+      <p class="notes-empty">ты ничего не записывал(а). это тоже способ пройти январь — без слов.</p>
+      <div class="write-here"><span class="wh-label">поделиться</span><span class="wh-text wh-nojs">Копию файла можно переслать: в шапке есть «скачать файл». Открытая в «Файлах» на iPhone копия работает как тетрадка — отмечаешь сегодняшнее число, и капли до него растают; помнить открытое она не умеет, и текст лучше писать в «Заметках» телефона.</span><span class="wh-text wh-js">Записи сохранились в этом браузере. В шапке есть «скачать файл» — им можно поделиться: у друга будет такая же копия, но без твоих записей.</span></div>
+      <div class="sec-title">что стало с отложенным</div>
+      <p>В январе несколько капель просили что-то отложить: листок с «нет», листок под горшком, стикер у зеркала, листок в книге. Сегодня можно просто посмотреть на них. Дальше — как захочешь: оставить, убрать или выбросить. Никакого «надо». Они уже сделали своё дело — просто были рядом весь месяц.</p>
+      <div class="sec-title">точка рефлексии</div>
+      <p>31 января в канале появится пост для тех, кто дошёл, — и для тех, кому файл передали. Заходи, если захочешь.</p>
+      <div class="drop-stage"><span class="fdrop" aria-hidden="true"></span></div>
+      <a class="tg" href="https://t.me/neopozdanie" target="_blank" rel="noopener">t.me/neopozdanie</a>
+      <p class="share-prompt">поделись, хватило ли капель</p>
+    </div>
+    <div class="foot">спасибо, что был(а). увидимся в феврале.</div>
+  </div>
+</div>
+    </div>
+  </nav>
+
+  <footer class="foot-end">
+    <div class="sig">✍🏽 Асель Крупеня | психолог, EMDR-практик.</div>
+    <div class="share">каплями можно поделиться. просто пусть тот, кому ты их передаёшь, знает: старт — 1 января.</div>
+    <div class="disc">Это не терапия и не замена терапии. Это 31 короткая капля — предмет, слово, граница, минута у окна. Если в какой-то момент становится тяжело — это сигнал позаботиться о себе и, если нужно, обратиться к специалисту. Испортить падение капли нельзя: она уже упала.</div>
+  </footer>
+
+</div>
+
+<div class="ov intro" id="intro" role="dialog" aria-modal="true" aria-label="инструкция">
+  <div class="card intro-card">
+    <div class="card-content">
+      <div class="top"><span>психологический адвент-календарь</span><b>инструкция</b><label class="meltbtn" for="meltall" title="растопить все снежинки" aria-label="растопить все снежинки">❅</label><a class="x intro-x" href="#closed" title="закрыть" aria-label="закрыть инструкцию">✕</a></div>
+      <h2>31 капля января</h2>
+      <div class="taste">оборот коробки</div>
+      <div class="body intro-body">
+        <p><b>что это.</b> Январь — это когда очень хочется чуда: кажется, что с боем курантов что-то само собой щёлкнет и всё станет иначе. Но чудеса не приходят по расписанию. Зато каждый день приходит капля — и этот календарь как раз про них. Здесь 31 окошко и 31 капля. Каждое окошко — снежинка: коснись её, она растает, и в тот же день упадёт капля. Раньше своего дня снежинка не тает — у каждой капли свой срок. Это не запрет, просто у января свой ритм. И тут можно всё: сделать, не сделать, закрыть и вернуться завтра. Любое действие — верное. Испортить каплю нельзя, она уже упала. Ничего обязательного — только внимание к себе и маленькие честные шаги, которые незаметно точат камень. Пусть январь будет не месяцем ожидания чуда, а месяцем капель — маленьких, ежедневных, которые меняют не всё сразу, а по чуть-чуть. По капле каждый день.</p>
+        <p><b>куда писать.</b> Некоторые капли просят что-то написать. В них есть поле — пиши прямо в нём, и текст сохранится в этом браузере, на этом устройстве, под твоим кодом, если ссылка персональная. Никто, кроме тебя, этих записей не увидит: страница ничего никуда не отправляет. Не хочешь писать в календаре — открой «Заметки» телефона, новая заметка, назови «Капли», пиши там. На 31-м откроешь и перечитаешь.</p>
+        <p><b>поделиться.</b> «Скачать файл» в шапке — копия, которую можно переслать. Если её открыть в «Файлах» на iPhone, скрипты там не выполняются: такая копия работает как тетрадка — отмечаешь сегодняшнее число, и капли до него растают, но помнить открытое она не умеет, и текст лучше писать в «Заметках» телефона. Ссылка помнит всё.</p>
+        <p><b>прогресс.</b> Календарь запоминает, какие капли ты уже открыл(а) и какие снежинки растаяли. Запоминает он это в браузере — на этом устройстве, в твоём профиле. Никто чужой этого не увидит, и ничего никуда не отправляется. Персональная ссылка с кодом? Тогда твой прогресс лежит под этим кодом — даже если телефон общий. Обычная ссылка, а телефон общий? В шапке «сбросить прогресс», а записи стереть можно в панели «записи».</p>
+        <p><b>отложенное.</b> Несколько капель просят что-то отложить — листок, стикер, бумажку. Это не задание, а маленький якорь. 31-го мы к ним вернёмся и просто посмотрим.</p>
+      </div>
+    </div>
+    <div class="card-footer">
+      <a class="btn intro-start" id="introStart" href="#closed">растопить снежинку</a>
+    </div>
+  </div>
+</div>
+
+<div class="ov notes-ov" id="notes" role="dialog" aria-modal="true" aria-label="твои записи">
+  <div class="card">
+    <div class="card-content">
+      <div class="top"><span>январь</span><b>твои записи</b><a class="x" href="#closed" title="закрыть" aria-label="закрыть">✕</a></div>
+      <div class="notes-status" id="notesStatus">здесь отключены скрипты — записи не сохраняются. открой по ссылке, и они будут сохраняться сами.</div>
+      <div class="notes" data-notes="1"></div>
+      <p class="notes-empty">ты ничего не записывал(а). это тоже способ пройти январь — без слов.</p>
+      <div class="sec-title">забрать записи с собой</div>
+      <p class="notes-hint">Записи лежат в этом браузере. Хочешь копию или другое устройство — выгрузи их в файл: он останется у тебя, и в следующий раз записи можно загрузить обратно.</p>
+      <div class="notes-tools"><button class="btn" type="button" id="notesExport">выгрузить в файл</button><button class="btn" type="button" id="notesCopy">скопировать текст</button></div>
+      <textarea class="notes-out" id="notesOut" rows="6" readonly placeholder="здесь появится твой текст — его можно выделить и скопировать вручную"></textarea>
+      <div class="notes-tools"><input type="file" id="notesFile" class="notes-file" accept=".txt,text/plain"><button class="btn" type="button" id="notesImport">загрузить из файла</button></div>
+      <div class="notes-tools notes-tools-clear"><button class="btn btn-ghost" type="button" id="notesClear">очистить записи на этом устройстве</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  // PROD версия: true отключает проверку дат и показывает тестовую плашку.
+  var TEST_MODE = false;
+
+  function ready(fn){
+    if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
+  }
+  ready(function(){ try{ init(); } catch(err){ fatal(err); } });
+
+  function fatal(err){
+    try{
+      var d = document.createElement("div");
+      d.style.cssText = "position:fixed;top:0;left:0;right:0;background:#c0392b;color:#fff;"+
+        "padding:10px;font-size:13px;z-index:99999;word-break:break-word;font-family:monospace";
+      d.textContent = "Ошибка скрипта: " + (err && err.message ? err.message : "unknown");
+      document.body.appendChild(d);
+    }catch(e){}
+  }
+
+  function init(){
+    // 1. Снимаем все галочки с радиокнопок при запуске, чтобы браузер не восстанавливал состояние
+    var allInputs = document.querySelectorAll('input[type="radio"]');
+    for(var i = 0; i < allInputs.length; i++) { allInputs[i].checked = false; }
+
+    // Хранилище прогресса и записей. Проверяем не только «не бросило ли исключение»,
+    // но и читается ли значение обратно: в Safari при открытии файла из «Файлов»
+    // localStorage бывает доступен, но нерабочий — прогресс молча пропадал.
+    var LS = null;
+    try{
+      var probe = "__kaps_probe__";
+      localStorage.setItem(probe, "1");
+      var probeBack = localStorage.getItem(probe);
+      localStorage.removeItem(probe);
+      if(probeBack === "1") LS = localStorage;
+    }catch(e){ LS = null; }
+    var storageOk = !!LS;
+
+    // Профиль покупателя: если в ссылке есть код (?p=код), прогресс и записи пишутся
+    // под ним. Так два человека на одном телефоне не видят друг друга.
+    var PROFILE = (function(){
+      var m = /[?&]p=([A-Za-z0-9_-]{1,32})/.exec(window.location.search || "");
+      return m ? m[1] : "";
+    })();
+    function KEY(k){ return PROFILE ? (k + "#" + PROFILE) : k; }
+
+    var memStore = {};
+    function lsGet(key){
+      try{ if(LS) return LS.getItem(KEY(key)) || ""; }catch(e){}
+      return memStore[key] || "";
+    }
+    function lsSet(key, value){
+      memStore[key] = value;
+      if(!LS) return false;
+      try{ LS.setItem(KEY(key), value); return true; }
+      catch(e){ LS = null; storageOk = false; paintStorage(); return false; }
+    }
+
+    // Правда о сохранении прогресса: плашка сверху страницы.
+    var progressWarn = document.getElementById("progressWarn");
+    function paintStorage(){
+      if(progressWarn) progressWarn.style.display = storageOk ? "none" : "block";
+    }
+    paintStorage();
+    // Вычисляем год каждый раз, не сохраняем в localStorage.
+    function getTargetYear(){
+      var now = new Date(), y = now.getFullYear();
+      if(now.getMonth() >= 10) y += 1;
+      return y;
+    }
+    function dayOk(d){
+      if(TEST_MODE) return true;
+      var now = new Date();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var open = new Date(getTargetYear(), 0, d);
+      return today >= open;
+    }
+    function hourOk(){ if(TEST_MODE) return true; return new Date().getHours() >= 19; }
+    function isUnlocked(d){
+      if(TEST_MODE) return true;
+      if(d === 31) return dayOk(31) && hourOk();
+      return dayOk(d);
+    }
+
+    var opened = [];
+    try{
+      var raw = lsGet("kaps_opened");
+      if(raw){ var arr = JSON.parse(raw); if(Array.isArray(arr)) opened = arr; }
+    }catch(e){ opened = []; }
+    var suppressSave = false;
+    function saveOpened(){ if(suppressSave) return; lsSet("kaps_opened", JSON.stringify(opened)); }
+    if(window.addEventListener){
+      window.addEventListener("pagehide", saveOpened);
+      window.addEventListener("visibilitychange", function(){ if(document.visibilityState === "hidden") saveOpened(); });
+    }
+
+    // Вычищаем из памяти открытые капли, которые сейчас заблокированы (например, при смене года)
+    for(var i = opened.length - 1; i >= 0; i--) {
+      if(!isUnlocked(parseInt(opened[i], 10))) {
+        opened.splice(i, 1);
+      }
+    }
+    saveOpened();
+
+    var cells = {};
+    var grid = document.getElementById("grid");
+    if(grid){
+      var cs = grid.querySelectorAll(".cell");
+      for(var j = 0; j < cs.length; j++){
+        var dn = parseInt(String(cs[j].id).replace("c", ""), 10);
+        if(!isNaN(dn)) cells[dn] = cs[j];
+      }
+    }
+    function markOpen(d){
+      if(isNaN(d) || !cells[d]) return;
+      if(opened.indexOf(d) === -1){ opened.push(d); saveOpened(); }
+      if(cells[d].className.indexOf("open") === -1) cells[d].className += " open";
+    }
+    function setClosedSwitch(d){
+      var sw = document.getElementById("k" + d + "b");
+      if(sw) sw.checked = true;
+    }
+    function setOpenSwitch(d){
+      var sw = document.getElementById("k" + d + "a");
+      if(sw) sw.checked = true;
+    }
+    function isCardOpen(d){
+      var sw = document.getElementById("k" + d + "a");
+      return !!(sw && sw.checked);
+    }
+    function closeOpenCard(){
+      var sws = document.querySelectorAll(".kswitch.open");
+      for(var k = 0; k < sws.length; k++){
+        if(sws[k].checked){
+          var cl = document.getElementById(String(sws[k].id).replace(/a$/, "b"));
+          if(cl) cl.checked = true;
+        }
+      }
+    }
+    // «Растопить снежинки»: таем те капли, чей день уже наступил, —
+    // ограничение по датам остаётся в силе. Карточки остаются закрытыми.
+    function meltDue(){
+      var n = 0;
+      for(var d = 1; d <= 31; d++){
+        var oa = document.getElementById("k" + d + "a");
+        var ob = document.getElementById("k" + d + "b");
+        if(!oa || !ob) continue;
+        if(isUnlocked(d)){ markOpen(d); ob.checked = true; n++; }
+        else { oa.checked = false; ob.checked = false; }
+      }
+      if(n === 0 && showToast) showToast("пока растапливать нечего: капли приходят по дням.");
+      return n;
+    }
+
+    var toastEl = document.getElementById("toast"), toastT;
+    function showToast(msg){
+      if(!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.className = "toast show";
+      if(toastT) clearTimeout(toastT);
+      toastT = setTimeout(function(){ toastEl.className = "toast"; }, 2800);
+    }
+
+    function refreshLocks(){
+      for(var d in cells){
+        if(!Object.prototype.hasOwnProperty.call(cells, d)) continue;
+        var c = cells[d], dn = parseInt(d, 10);
+        if(!isUnlocked(dn)){
+          if(c.className.indexOf("locked") === -1) c.className += " locked";
+          c.className = c.className.replace(" open", "");
+          // Принудительно снимаем галочки, чтобы CSS не открыл каплю
+          var sa = document.getElementById("k"+dn+"a");
+          var sb = document.getElementById("k"+dn+"b");
+          if(sa) sa.checked = false;
+          if(sb) sb.checked = false;
+        } else {
+          c.className = c.className.replace(" locked", "");
+          if(opened.indexOf(dn) !== -1 && c.className.indexOf("open") === -1) c.className += " open";
+        }
+      }
+    }
+    for(var od = 0; od < opened.length; od++){
+      var odn = parseInt(opened[od], 10);
+      if(!isNaN(odn)){ setClosedSwitch(odn); if(cells[odn] && cells[odn].className.indexOf("open") === -1) cells[odn].className += " open"; }
+    }
+    refreshLocks();
+    setInterval(refreshLocks, 60000);
+
+    // Пометка «сегодня»: только если сейчас январь целевого года.
+    (function(){
+      var now = new Date();
+      if(now.getMonth() !== 0) return;
+      if(now.getFullYear() !== getTargetYear()) return;
+      var c = cells[now.getDate()];
+      if(c && c.className.indexOf("is-today") === -1) c.className += " is-today";
+    })();
+
+    function findCell(node){
+      while(node && node !== grid){
+        if(node.nodeType === 1 && node.className && (" " + node.className + " ").indexOf(" cell ") > -1) return node;
+        node = node.parentNode;
+      }
+      return null;
+    }
+    if(grid){
+      grid.addEventListener("click", function(e){
+        var c = findCell(e.target);
+        if(!c) return;
+        var dn = parseInt(String(c.id).replace("c", ""), 10);
+        if(isNaN(dn)) return;
+        if(!isUnlocked(dn)){
+          if(e.preventDefault) e.preventDefault();
+          showToast(dn === 31
+            ? "последняя капля ждёт вечера. загляни после 19:00."
+            : "эта снежинка ещё не растаяла. капля придёт в свой день.");
+          return;
+        }
+        markOpen(dn);
+      });
+      grid.addEventListener("change", function(e){
+        var t = e.target;
+        if(!t || !t.className || t.className.indexOf("kswitch") === -1) return;
+        if(t.id === "meltall"){
+          if(t.checked) meltDue();
+        } else if(t.className.indexOf("open") > -1 && t.checked){
+          var m = /k(\d+)a/.exec(String(t.id));
+          if(m){
+            var dn = parseInt(m[1], 10);
+            if(isUnlocked(dn)){
+              markOpen(dn);
+            } else {
+              // капля ещё не по дню — переключатель снимаем, карточка не откроется
+              var sa = document.getElementById("k" + dn + "a");
+              var sb = document.getElementById("k" + dn + "b");
+              if(sa) sa.checked = false;
+              if(sb) sb.checked = false;
+            }
+          }
+        }
+        syncOverlay();
+      });
+      grid.addEventListener("keydown", function(e){
+        var k = e.key || "";
+        if(k !== "Enter" && k !== " " && e.keyCode !== 13 && e.keyCode !== 32) return;
+        var c = findCell(e.target);
+        if(!c) return;
+        e.preventDefault();
+        var dn = parseInt(String(c.id).replace("c", ""), 10);
+        if(isNaN(dn)) return;
+        if(!isUnlocked(dn)){
+          showToast(dn === 31
+            ? "последняя капля ждёт вечера. загляни после 19:00."
+            : "эта снежинка ещё не растаяла. капля придёт в свой день.");
+          return;
+        }
+        setOpenSwitch(dn);
+        markOpen(dn);
+        syncOverlay();
+      });
+    }
+
+    // --- Записи: пишем прямо в календаре. Всё хранится в браузере покупателя,
+    // под его профилем (см. KEY) — чужие записи не видны.
+    var NOTES = [
+      {key:"kaps_note_6",  label:"письмо себе · 6 января"},
+      {key:"kaps_note_12", label:"строка для конца января · 12 января"},
+      {key:"kaps_note_17", label:"письмо, которое ты не отправил(а) · 17 января"},
+      {key:"kaps_note_23", label:"слово в февраль · 23 января"},
+      {key:"kaps_note_28", label:"«я боялся(лась), что…» · 28 января"},
+      {key:"kaps_note_30", label:"взгляд назад · 30 января"}
+    ];
+    var notesStatus = document.getElementById("notesStatus");
+    var saveWarn = document.getElementById("saveWarn");
+    function paintNotes(){
+      if(saveWarn) saveWarn.style.display = storageOk ? "none" : "block";
+      if(notesStatus){
+        notesStatus.className = "notes-status " + (storageOk ? "ok" : "warn");
+        notesStatus.textContent = storageOk
+          ? "записи сохраняются в этом браузере: закрывай файл — они останутся. их видишь только ты: страница ничего никуда не отправляет."
+          : "здесь записи не сохраняются: браузер не разрешает хранить их для этого файла. выгрузи их в файл или открой по ссылке.";
+      }
+      each(".note-state", function(el){
+        el.className = "note-state " + (storageOk ? "ok" : "warn");
+        el.textContent = storageOk ? "сохраняется в этом браузере" : "здесь не сохраняется — скопируй текст вручную";
+      });
+    }
+    function currentNote(key){
+      var ta = document.querySelector('textarea[data-note="' + key + '"]');
+      if(ta && ta.value) return ta.value;
+      return lsGet(key);
+    }
+    function renderNotes(){
+      var boxes = document.querySelectorAll(".notes[data-notes]");
+      if(!boxes.length) return;
+      var parts = [], hasAny = false;
+      for(var n = 0; n < NOTES.length; n++){
+        var val = currentNote(NOTES[n].key);
+        if(val && val.replace(/^\s+|\s+$/g, "")){
+          hasAny = true;
+          parts.push({label:NOTES[n].label, text:val.replace(/^\n+|\n+$/g, "")});
+        }
+      }
+      for(var b = 0; b < boxes.length; b++){
+        var box = boxes[b];
+        while(box.firstChild) box.removeChild(box.firstChild);
+        for(var p = 0; p < parts.length; p++){
+          var lab = document.createElement("div");
+          lab.className = "note-label";
+          lab.textContent = parts[p].label;
+          box.appendChild(lab);
+          var bx = document.createElement("div");
+          bx.className = "letter-box";
+          bx.textContent = parts[p].text;
+          box.appendChild(bx);
+        }
+      }
+      var empties = document.querySelectorAll(".notes-empty");
+      var showEmpty = (hasAny || !storageOk) ? "none" : "";
+      for(var e = 0; e < empties.length; e++){
+        if(empties[e].style) empties[e].style.display = showEmpty;
+      }
+    }
+    // --- отсчёт в карточке: идёт, пока карточка открыта ---
+    var timers = {};
+    function findOv(node){
+      while(node && node !== document.body){
+        if(node.nodeType === 1 && node.className && (" " + node.className + " ").indexOf(" ov ") > -1) return node;
+        node = node.parentNode;
+      }
+      return null;
+    }
+    function stopTimer(id){
+      var st = timers[id];
+      if(st && st.iv) clearInterval(st.iv);
+      delete timers[id];
+    }
+    function startTimer(id, force){
+      var st = timers[id];
+      if(st && st.iv) return;             // уже идёт
+      if(st && st.done && !force) return; // уже досчитал — не начинаем заново
+      var ov = document.getElementById(id);
+      if(!ov) return;
+      var box = ov.querySelector(".timerbox");
+      if(!box) return;
+      var num = box.querySelector(".tnum");
+      var btn = ov.querySelector(".timer-start");
+      var left = parseInt(box.getAttribute("data-timer"), 10) || 60;
+      timers[id] = {iv:null, done:false};
+      if(num) num.textContent = String(left);
+      if(btn){ btn.disabled = true; btn.textContent = "идёт…"; }
+      timers[id].iv = setInterval(function(){
+        left -= 1;
+        if(left <= 0){
+          clearInterval(timers[id].iv);
+          timers[id].iv = null;
+          timers[id].done = true;
+          if(num) num.textContent = "можно закрыть";
+          if(btn){ btn.disabled = false; btn.textContent = "готово"; }
+          return;
+        }
+        if(num) num.textContent = String(left);
+      }, 1000);
+    }
+
+    function syncOverlay(){
+      var id = (window.location.hash || "").replace(/^#/, "");
+      if(id.indexOf("d") === 0){
+         var dn = parseInt(id.replace("d", ""), 10);
+         if(!isNaN(dn) && !isUnlocked(dn)){
+             id = "";
+             window.location.hash = "closed";
+         }
+      }
+      var ovs = document.querySelectorAll(".ov");
+      for(var oi = 0; oi < ovs.length; oi++){
+        var ov = ovs[oi];
+        var isTarget = (ov.id && ov.id === id);
+        ov.className = ov.className.replace(/\s*\bshow\b/g, "").replace(/\s+/g, " ");
+        if(isTarget) ov.className += " show";
+        var openedState = false;
+        if(ov.id.indexOf("d") === 0){
+          var od = parseInt(ov.id.substring(1), 10);
+          if(!isNaN(od)){
+            openedState = isCardOpen(od);
+            if(openedState && isUnlocked(od)) markOpen(od);
+            if(od === 31 && openedState) renderNotes();
+          }
+        }
+        if(ov.setAttribute) ov.setAttribute("aria-hidden", (isTarget || openedState) ? "false" : "true");
+        if(isTarget || openedState) startTimer(ov.id); else stopTimer(ov.id);
+      }
+    }
+    if(window.addEventListener) window.addEventListener("hashchange", syncOverlay);
+    syncOverlay();
+
+    var introStart = document.getElementById("introStart");
+    if(introStart){
+      introStart.addEventListener("click", function(){ lsSet("kaps_intro_seen", "1"); });
+    }
+    var introX = document.querySelector(".intro-x");
+    if(introX){
+      introX.addEventListener("click", function(){ lsSet("kaps_intro_seen", "1"); });
+    }
+    if(!lsGet("kaps_intro_seen") && (window.location.hash || "") !== "#intro"){
+      window.location.hash = "intro";
+    }
+
+    function each(sel, fn){
+      var list = document.querySelectorAll(sel);
+      for(var ei = 0; ei < list.length; ei++) fn(list[ei], ei);
+    }
+    each(".timer-start", function(btn){
+      btn.addEventListener("click", function(){
+        var ov = findOv(btn);
+        if(ov) startTimer(ov.id, true);
+      });
+    });
+    var meltBtn = document.querySelector(".meltbtn");
+    if(meltBtn) meltBtn.addEventListener("click", function(){ meltDue(); });
+
+    var saveToastT = null;
+    function saveNote(key, value){
+      var ok = lsSet(key, value);
+      if(!ok) paintNotes();
+      if(saveToastT) clearTimeout(saveToastT);
+      saveToastT = setTimeout(function(){
+        saveToastT = null;
+        showToast(ok ? "запись сохранена" : "запись не сохранилась — выгрузи её в файл");
+      }, 900);
+      return ok;
+    }
+    function saveAllNotes(){
+      each("textarea[data-note]", function(ta){ lsSet(ta.getAttribute("data-note"), ta.value); });
+    }
+    each("textarea[data-note]", function(ta){
+      var key = ta.getAttribute("data-note");
+      var v = lsGet(key);
+      if(v) ta.value = v;
+      ta.addEventListener("input", function(){ saveNote(key, ta.value); });
+    });
+    function notesText(){
+      var out = "КАПЛИ · мои записи за январь\n\n";
+      for(var n = 0; n < NOTES.length; n++){
+        var v = currentNote(NOTES[n].key);
+        if(v && v.replace(/^\s+|\s+$/g, "")){
+          out += "— " + NOTES[n].label + " —\n" + v.replace(/^\n+|\n+$/g, "") + "\n\n";
+        }
+      }
+      return out;
+    }
+    var notesOut = document.getElementById("notesOut");
+    var btnExport = document.getElementById("notesExport");
+    var btnCopy = document.getElementById("notesCopy");
+    var btnImport = document.getElementById("notesImport");
+    var notesFile = document.getElementById("notesFile");
+    var btnClear = document.getElementById("notesClear");
+    if(btnExport){
+      btnExport.addEventListener("click", function(){
+        saveAllNotes();
+        var txt = notesText();
+        if(notesOut) notesOut.value = txt;
+        try{
+          var blob = new Blob([txt], {type:"text/plain;charset=utf-8"});
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "kapli-zapisi-yanvar.txt";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function(){ URL.revokeObjectURL(url); }, 3000);
+          showToast("файл с записями сохранён. тот же текст — в поле ниже.");
+        }catch(e){
+          showToast("файл сохранить не вышло. скопируй текст из поля ниже.");
+        }
+      });
+    }
+    if(btnCopy){
+      btnCopy.addEventListener("click", function(){
+        if(!notesOut) return;
+        notesOut.value = notesText();
+        notesOut.focus();
+        try{ notesOut.setSelectionRange(0, notesOut.value.length); }catch(e){}
+        var done = false;
+        try{ done = document.execCommand("copy"); }catch(e){}
+        showToast(done ? "текст скопирован" : "текст выделен — скопируй вручную.");
+      });
+    }
+    if(btnImport && notesFile){
+      btnImport.addEventListener("click", function(){ notesFile.click(); });
+      notesFile.addEventListener("change", function(){
+        var f = notesFile.files && notesFile.files[0];
+        if(!f) return;
+        var rd = new FileReader();
+        rd.onload = function(){
+          var txt = String(rd.result || "");
+          var re = /—\s*([^—\n]+?)\s*—\n([\s\S]*?)(?=\n\s*\n—|\s*$)/g;
+          var m, count = 0;
+          while((m = re.exec(txt)) !== null){
+            var label = m[1].replace(/^\s+|\s+$/g, "");
+            for(var n = 0; n < NOTES.length; n++){
+              if(NOTES[n].label === label){
+                lsSet(NOTES[n].key, m[2].replace(/^\n+|\n+$/g, ""));
+                count++;
+                break;
+              }
+            }
+          }
+          each("textarea[data-note]", function(ta){
+            var k2 = ta.getAttribute("data-note");
+            var vv = lsGet(k2);
+            if(vv) ta.value = vv;
+          });
+          renderNotes();
+          showToast(count ? ("загружено записей: " + count) : "в файле не нашлось знакомых записей");
+        };
+        rd.readAsText(f);
+      });
+    }
+    if(btnClear){
+      var clearArmed = false, clearT = null;
+      btnClear.addEventListener("click", function(){
+        if(!clearArmed){
+          clearArmed = true;
+          btnClear.textContent = "нажми ещё раз — и записи будут стёрты";
+          if(clearT) clearTimeout(clearT);
+          clearT = setTimeout(function(){
+            clearArmed = false;
+            btnClear.textContent = "очистить записи на этом устройстве";
+          }, 4000);
+          return;
+        }
+        clearArmed = false;
+        if(clearT) clearTimeout(clearT);
+        btnClear.textContent = "очистить записи на этом устройстве";
+        for(var n = 0; n < NOTES.length; n++){
+          lsSet(NOTES[n].key, "");
+          try{ if(LS) LS.removeItem(KEY(NOTES[n].key)); }catch(e){}
+        }
+        each("textarea[data-note]", function(ta){ ta.value = ""; });
+        renderNotes();
+        showToast("записи на этом устройстве очищены");
+      });
+    }
+    paintNotes();
+    renderNotes();
+    var resetBtn = document.getElementById("resetProgress");
+    if(resetBtn){
+      resetBtn.addEventListener("click", function(){
+        try{
+          if(LS){
+            var keys = [];
+            for(var i = 0; i < LS.length; i++) keys.push(LS.key(i));
+            for(var j = 0; j < keys.length; j++){
+              // только прогресс: записи живут отдельно, их стирает панель «записи»
+              if(keys[j] && keys[j].indexOf("kaps_opened") === 0) LS.removeItem(keys[j]);
+            }
+          }
+        }catch(e){}
+        opened = [];
+        for(var d = 1; d <= 31; d++){
+          var c = cells[d];
+          if(c){ var cn = c.className.split(" ").filter(function(x){ return x !== "open"; }); c.className = cn.join(" "); }
+          var oa = document.getElementById("k" + d + "a");
+          var ob = document.getElementById("k" + d + "b");
+          if(oa) oa.checked = false;
+          if(ob) ob.checked = false;
+        }
+        if(showToast) showToast("прогресс сброшен — можно начать заново");
+      });
+    }
+
+    // Кнопка «скачать файл»: копию календаря можно переслать другу.
+    var dlBtn = document.getElementById("downloadBtn");
+    if(dlBtn){
+      var selfUrl = location.href.split(/[?#]/)[0];
+      dlBtn.setAttribute("href", selfUrl);
+      if(location.protocol === "file:"){
+        dlBtn.style.display = "none";   // файл уже у человека на руках
+      }else{
+        dlBtn.addEventListener("click", function(e){
+          try{
+            e.preventDefault();
+            fetch(selfUrl).then(function(r){ return r.text(); }).then(function(txt){
+              var blob = new Blob([txt], {type:"text/html;charset=utf-8"});
+              var a = document.createElement("a");
+              a.href = URL.createObjectURL(blob);
+              a.download = "Kapli-advent-yanvar.html";
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+              if(showToast) showToast("файл сохранён — его можно переслать");
+            }).catch(function(){ location.href = selfUrl; });
+          }catch(err){ location.href = selfUrl; }
+        });
+      }
+    }
+
+    document.addEventListener("keydown", function(e){
+      var k = e.key || "";
+      if(k === "Escape" || k === "Esc" || e.keyCode === 27){
+        closeOpenCard();
+        window.location.hash = "closed";
+        syncOverlay();
+      }
+    });
+
+    var testBar = document.getElementById("testBar");
+    var testReset = document.getElementById("testReset");
+    if(!TEST_MODE && testBar) testBar.style.display = "none";
+    if(testReset){
+      testReset.addEventListener("click", function(){
+        suppressSave = true;
+        opened = [];
+        try{
+          var keys = ["kaps_opened","kaps_intro_seen","kaps_target_year"];
+          for(var i = 0; i < keys.length; i++) localStorage.removeItem(keys[i]);
+          var sws = document.querySelectorAll(".kswitch");
+          for(var j = 0; j < sws.length; j++) sws[j].checked = false;
+        }catch(e){}
+        window.location.hash = "closed";
+        window.location.reload();
+      });
+    }
+  }
+})();
+</script>
+
+</body>
+</html>

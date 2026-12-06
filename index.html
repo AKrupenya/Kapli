@@ -857,7 +857,7 @@ try{document.documentElement.className += " js";}catch(e){}
 <div class="wrap">
 
   <header class="hdr">
-    <div class="kicker">адвент-календарь · январь</div>
+    <div class="kicker">адвент-календарь · январь <span id="editionYear">2027</span></div>
     <h1>КАПЛИ</h1>
     <div class="sub">31 день января · по одной капле в день</div>
     <a class="how" id="howBtn" href="#intro">как это работает</a>
@@ -1605,24 +1605,47 @@ try{document.documentElement.className += " js";}catch(e){}
       if(progressWarn) progressWarn.style.display = storageOk ? "none" : "block";
     }
     paintStorage();
-    // Вычисляем год каждый раз, не сохраняем в localStorage.
+    // Год выпуска календаря: тот январь, который открывает этот файл.
+    // По умолчанию 2027. Календарь сам не переезжает на следующий январь,
+    // поэтому после 31 января капли не запираются заново.
+    // EDITION_YEAR = 0 — авторежим (ближайший январь). Переопределить: ссылка ?y=2028.
+    var EDITION_YEAR = 2027;
+    function editionYearFromUrl(){
+      var m = /[?&]y=([0-9]{4})/.exec(window.location.search || "");
+      if(!m) return 0;
+      var y = parseInt(m[1], 10);
+      return (y >= 2020 && y <= 2100) ? y : 0;
+    }
     function getTargetYear(){
-      var now = new Date(), y = now.getFullYear();
-      if(now.getMonth() >= 10) y += 1;
+      var y = editionYearFromUrl();
+      if(!y) y = EDITION_YEAR;
+      if(!y){
+        var now = new Date();
+        y = now.getFullYear();
+        if(now.getMonth() !== 0) y += 1;
+      }
       return y;
     }
-    function dayOk(d){
-      if(TEST_MODE) return true;
-      var now = new Date();
-      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      var open = new Date(getTargetYear(), 0, d);
-      return today >= open;
+    ready(function(){
+      var ed = document.getElementById("editionYear");
+      if(ed) ed.textContent = String(getTargetYear());
+    });
+    // Момент открытия капли: капля N открывается в полночь своего дня,
+    // 31-я — 31 января в 19:00. После этого момента капля остаётся открытой:
+    // пришёл 7 февраля — значит, прочитать последнюю каплю можно.
+    function openAt(d){
+      var y = getTargetYear();
+      if(d === 31) return new Date(y, 0, 31, 19, 0, 0);
+      return new Date(y, 0, d, 0, 0, 0);
     }
-    function hourOk(){ if(TEST_MODE) return true; return new Date().getHours() >= 19; }
     function isUnlocked(d){
       if(TEST_MODE) return true;
-      if(d === 31) return dayOk(31) && hourOk();
-      return dayOk(d);
+      return new Date() >= openAt(d);
+    }
+    var MONTH_NAMES = ["января","февраля","марта","апреля","мая","июня","июля","августа",
+                       "сентября","октября","ноября","декабря"];
+    function prettyDate(dt){
+      return dt.getDate() + " " + MONTH_NAMES[dt.getMonth()] + " " + dt.getFullYear();
     }
 
     var opened = [];
@@ -1754,8 +1777,8 @@ try{document.documentElement.className += " js";}catch(e){}
         if(!isUnlocked(dn)){
           if(e.preventDefault) e.preventDefault();
           showToast(dn === 31
-            ? "последняя капля ждёт вечера. загляни после 19:00."
-            : "эта снежинка ещё не растаяла. капля придёт в свой день.");
+            ? "последняя капля ждёт вечера: " + prettyDate(openAt(31)) + ", 19:00."
+            : "эта снежинка ещё не растаяла. капля придёт " + prettyDate(openAt(dn)) + ".");
           return;
         }
         markOpen(dn);
@@ -1792,8 +1815,8 @@ try{document.documentElement.className += " js";}catch(e){}
         if(isNaN(dn)) return;
         if(!isUnlocked(dn)){
           showToast(dn === 31
-            ? "последняя капля ждёт вечера. загляни после 19:00."
-            : "эта снежинка ещё не растаяла. капля придёт в свой день.");
+            ? "последняя капля ждёт вечера: " + prettyDate(openAt(31)) + ", 19:00."
+            : "эта снежинка ещё не растаяла. капля придёт " + prettyDate(openAt(dn)) + ".");
           return;
         }
         setOpenSwitch(dn);
